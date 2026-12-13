@@ -42,3 +42,7 @@ Batch entry points from the project root in Command Prompt, with UNITY set to an
 - Save and ghost JSON are local. No network service or account is needed to play the Windows build.
 
 
+
+## External music
+
+build.cmd seeds the catalog and two readmes under Build/StreamingAssets/Music on first build. Existing files are preserved. Package only those three files from the music tree. Keep personal recordings out of Unity StreamingAssets when distributing a build. See [music setup](SOUNDTRACK.md).

@@ -62,6 +62,11 @@ class Player : Form
                     Disk.root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SlipArc");
                 p.game = new Game();
                 p.game.Restore();
+                p.game.soundtrack = sound.synth.musicPlayer = new MusicManager(Path.Combine(folder, "StreamingAssets", "Music"));
+                p.game.pickMusic = () => {
+                    using (var dialog = new OpenFileDialog { Filter = "Music|*.mp3;*.wav;*.ogg", Multiselect = true, RestoreDirectory = true })
+                        return dialog.ShowDialog(p) == DialogResult.OK ? dialog.FileNames : Array.Empty<string>();
+                };
                 if (!test)
                     sound.Start(p.game);
                 Stopwatch sw = Stopwatch.StartNew();
@@ -88,6 +93,10 @@ class Player : Form
                     if (test && ++frames == 3)
                     {
                         Checks.Log(System.Runtime.InteropServices.Marshal.PtrToStringAnsi(glGetString(7937)));
+                        sound.synth.Mix(new float[2048], 2, 44100);
+                        p.game.Go(Page.Soundtrack);
+                        p.capture = "music";
+                        p.Render();
                         p.game.Go(Page.Sounds);
                         p.capture = "sounds";
                         p.Render();
@@ -240,6 +249,3 @@ class Player : Form
         SwapBuffers(dc);
     }
 }
-
-
-

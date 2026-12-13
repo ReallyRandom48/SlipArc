@@ -17,6 +17,8 @@ namespace Slip
                     return 48;
                 case Key.Enter:
                     return 13;
+                case Key.PageUp: return 33;
+                case Key.PageDown: return 34;
                 case Key.Space:
                     return 32;
                 case Key.Escape:

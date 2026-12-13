@@ -102,7 +102,7 @@ public sealed class Sound : IDisposable
     {
         done = true;
         worker?.Join();
+        synth.musicPlayer?.Dispose();
         speech?.Dispose();
     }
 }
-

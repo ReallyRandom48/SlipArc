@@ -2,6 +2,10 @@
 
 An original single-player anti-gravity racing game for Windows. Fly a suspended craft through elevated ribbons, split viaducts and tunnels. Maintain momentum through a bank with one airbrake, or trade speed for stability with both. Follow the amber PIT + sign on the right before the timing bridge. A separate covered service deck repairs shields and rejoins after the line.
 
+## Music
+
+Open **Soundtrack** to import local MP3, WAV or OGG songs, choose a set and adjust crossfades. Three synthesized tracks play when no music is installed. See [Soundtrack and controls](SOUNDTRACK.md).
+
 ## Play now
 
 Extract the Windows archive and run **SlipArc.exe**. In the source tree the executable is under **Build** after running **build.cmd**. No external game files are required. Use Windows x64, .NET Framework 4.8 and a desktop OpenGL driver.
@@ -42,6 +46,3 @@ Windows saves JSON under **%LOCALAPPDATA%\SlipArc**. Unity uses **Application.pe
 The Unity 6 source includes an editor generator and a runtime that applies forces to Rigidbody components. The included executable is a separate C# Windows build with an OpenGL renderer and a standalone vehicle integrator. Both use the same circuit, vehicle settings, racing, item, UI, AI, audio synthesis and progression code. Handling and performance may differ between the builds.
 
 All circuit, ship and effect geometry is generated from code. The electronic score is synthesized while playing. The Windows build uses system fonts and optional system speech. No proprietary reference assets, commercial recordings, Unity binaries or third-party game files are bundled.
-
-
-

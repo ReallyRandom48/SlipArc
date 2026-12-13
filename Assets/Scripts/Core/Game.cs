@@ -4,7 +4,7 @@ namespace Slip
 {
     public enum Page
     {
-        Main, Hangar, Course, Race, Pause, Results, Options, Records, Garage, Bind, Gamepad, Sounds
+        Main, Hangar, Course, Race, Pause, Results, Options, Records, Garage, Bind, Gamepad, Sounds, Soundtrack
     }
     public enum Mode
     {
@@ -85,6 +85,7 @@ namespace Slip
         }
         public void Go(Page to)
         {
+            if (to == Page.Soundtrack) RefreshMusic();
             page = to;
             cursor = 0;
             waiting = false;
@@ -112,6 +113,7 @@ namespace Slip
         }
         public void Frame(float dt)
         {
+            soundtrack?.Update();
             if (page != Page.Pause)
                 clock += dt;
             if (page == Page.Pause)
@@ -132,7 +134,9 @@ namespace Slip
             switch (page)
             {
                 case Page.Main:
-                    return 11;
+                    return 12;
+                case Page.Soundtrack:
+                    return 9 + musicRows.Count;
                 case Page.Garage:
                     return 8;
                 case Page.Records:
@@ -164,6 +168,8 @@ namespace Slip
             bool hit = p[13] || joy.fire && !prev.fire;
             bool cancel = p[27] || joy.back && !prev.back;
             bool pause = p[bind[9]] || joy.start && !prev.start;
+            if (!waiting && (p[33] || p[34]))
+                soundtrack?.Step(p[33] ? -1 : 1);
             if (waiting)
             {
                 for (int i = 1; i < 256; i++)
@@ -237,6 +243,11 @@ namespace Slip
                 cursor = (cursor + y + Rows()) % Rows();
                 audio?.Invoke(0);
             }
+            if (page == Page.Soundtrack)
+            {
+                MusicInput(hit, dx, p[32] || joy.cam && !prev.cam);
+                return;
+            }
             if (!hit && dx == 0)
                 return;
             if (page != Page.Sounds)
@@ -272,6 +283,8 @@ namespace Slip
                             Go(Page.Records);
                         else if (cursor == 9)
                             Go(Page.Options);
+                        else if (cursor == 10)
+                            Go(Page.Soundtrack);
                         else
                         {
                             Save();
@@ -424,6 +437,3 @@ namespace Slip
         }
     }
 }
-
-
-

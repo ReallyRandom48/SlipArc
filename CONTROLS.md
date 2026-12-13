@@ -37,3 +37,7 @@ Settings provides sensitivity, stick dead zone, scenery detail, five volume leve
 
 
 
+
+## Soundtrack
+
+Page Up and Page Down change tracks during play. In Soundtrack use arrows to navigate and adjust, Enter to play and Space to toggle a track. Gamepad A plays and X toggles. See [music setup](SOUNDTRACK.md).

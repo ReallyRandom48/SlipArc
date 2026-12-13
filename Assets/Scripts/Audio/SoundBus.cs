@@ -13,6 +13,7 @@ namespace Slip
         }
         public void StartBus(Game game, RaceRules rules)
         {
+            game.soundtrack = synth.musicPlayer = new MusicManager(System.IO.Path.Combine(Application.streamingAssetsPath, "Music"));
             game.bank = synth.bank;
             game.bank.Load(System.IO.Path.Combine(Application.streamingAssetsPath,"Weapons"));
             game.audio = synth.Cue;
@@ -23,6 +24,7 @@ namespace Slip
             audio.clip = AudioClip.Create("Slip Arc synth", sampleRate, 1, sampleRate, false);
             audio.Play();
         }
+        void OnDestroy() => synth.musicPlayer?.Dispose();
         void OnAudioFilterRead(float[] data, int channels)
         {
             if (sampleRate > 0)
@@ -31,4 +33,3 @@ namespace Slip
     }
 }
 #endif
-

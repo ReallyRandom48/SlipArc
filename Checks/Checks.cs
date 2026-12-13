@@ -13,6 +13,8 @@ public static partial class Checks
     }
     public static void Run()
     {
+        MusicDecoders();
+        MusicLibrary();
         WeaponAudio();
         MissileTests();
         Cannon();
@@ -59,6 +61,3 @@ public static partial class Checks
         Assert(c.grounded && Math.Abs(V.Dot(c.velocity, c.normal)) < 1, "landing");
     }
 }
-
-
-

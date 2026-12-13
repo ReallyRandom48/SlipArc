@@ -10,3 +10,8 @@ Build/
 *.pdb
 .vs/
 
+# Personal music and Unity import data
+/Assets/StreamingAssets/Music/Original/**
+/Assets/StreamingAssets/Music/Custom/**
+!/Assets/StreamingAssets/Music/Original/README.txt
+!/Assets/StreamingAssets/Music/Custom/README.txt

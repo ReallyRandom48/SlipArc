@@ -5,7 +5,7 @@ using System.Text;
 using System.Collections.Generic;
 public static class ExportSounds
 {
-    static void Wave(string path, float[] data)
+    internal static void Wave(string path, float[] data)
     {
         using (var w = new BinaryWriter(File.Create(path)))
         {
@@ -43,4 +43,3 @@ public static class ExportSounds
         Wave(Path.Combine(Player.folder, "Weapon-Preview.wav"), demo.ToArray());
     }
 }
-

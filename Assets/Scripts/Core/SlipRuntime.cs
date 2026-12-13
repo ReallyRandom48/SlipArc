@@ -243,8 +243,7 @@ namespace Slip
         }
         void LateUpdate()
         {
-            if (game.page != Page.Pause)
-                game.Frame(Time.unscaledDeltaTime);
+            game.Frame(Time.unscaledDeltaTime);
             foreach (var m in bodies)
             {
                 var visual = m.transform.GetChild(0);

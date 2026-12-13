@@ -7,6 +7,10 @@ if not exist "%CSC%" for /f "delims=" %%i in ('where /r "%ProgramFiles%\Microsof
 if errorlevel 1 exit /b 1
 if not exist Build\Weapons mkdir Build\Weapons
 for %%f in (Assets\StreamingAssets\Weapons\*.wav) do if not exist "Build\Weapons\%%~nxf" copy /Y "%%f" "Build\Weapons\%%~nxf" >nul
+set "M=StreamingAssets\Music"
+for %%d in (Original Custom) do (
+    if not exist "Build\%M%\%%d" mkdir "Build\%M%\%%d"
+    if not exist "Build\%M%\%%d\README.txt" copy "Assets\%M%\%%d\README.txt" "Build\%M%\%%d\" >nul
+)
+if not exist "Build\%M%\soundtrack.json" copy "Assets\%M%\soundtrack.json" "Build\%M%\" >nul
 exit /b 0
-
-

@@ -17,7 +17,7 @@ namespace Slip
             switch (page)
             {
                 case Page.Main:
-                    return new[] { "Arcade", "Flight lab", "League", "Time trial", "Zone", "Challenge", "Custom race", "Upgrade bay", "Records", "Settings", "Exit" }[i];
+                    return new[] { "Arcade", "Flight lab", "League", "Time trial", "Zone", "Challenge", "Custom race", "Upgrade bay", "Records", "Settings", "Soundtrack", "Exit" }[i];
                 case Page.Hangar:
                     return i == 0 ? "<   " + teams[team].team + "   >" : i == Rows() - 1 ? "Choose circuit" : goals[challenge];
                 case Page.Garage:
@@ -50,6 +50,8 @@ namespace Slip
         }
         public void Paint(ICanvas h)
         {
+            if (page == Page.Soundtrack) { DrawSoundtrack(h); return; }
+            if (page == Page.Race) toast.Draw(h, soundtrack, true);
             if (page == Page.Race)
             {
                 var s = ship;
@@ -142,8 +144,7 @@ namespace Slip
             h.Text(476, 423, 21, spec.paint, spec.team.ToUpperInvariant() + "   /   " + Teams.Places[theme]);
             h.Text(476, 455, 15, White, page == Page.Results && survival ? "Zone " + zone + "    /    Score " + (int)(race.time * 100) : page == Page.Results ? (ship.outOfRace ? "Eliminated" : "Place " + ship.rank + "     " + Stamp(ship.finish)) + "     Best " + Stamp(ship.laps.best) : spec.bio);
             h.Text(476, 480, 14, Dim, "SPEED  " + (int)(spec.top * 3.6) + "     TURN  " + spec.turn.ToString("0.00") + "     SHIELD  " + (int)spec.shield);
+            toast.Draw(h, soundtrack, false);
         }
     }
 }
-
-

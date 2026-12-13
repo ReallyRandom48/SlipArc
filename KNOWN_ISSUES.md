@@ -10,3 +10,7 @@
 - Visuals use flat-coloured procedural meshes and system typography. Detailed physical reflections, motion blur, automatic mesh LOD, extensive particle work, bespoke typography and cinematic presentation are unfinished. Detail changes apply on the next circuit generation.
 - The Windows HUD uses a 16:9 layout and stretches on other aspect ratios. The Unity UI has not been checked on ultrawide or high-DPI displays. Menus support keyboard and gamepad, not pointer navigation.
 
+
+## Local audio
+
+OGG Vorbis requires a compatible Audacity installation or Windows decoder. Filename matching cannot verify the recording or remix. Unity playback has not been tested in the Editor.

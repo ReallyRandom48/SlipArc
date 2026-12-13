@@ -1,3 +1,19 @@
+PASS decoded .wav non-silent samples
+PASS decoded .mp3 non-silent samples
+PASS decoded .ogg non-silent samples
+PASS catalog, remix and filename matching
+PASS empty library runs procedural soundtrack
+PASS soundtrack menu opens and lists catalog
+PASS track toggle saved from menu
+PASS menu and race modes retain one active stream
+PASS import originals and custom without overwrite
+PASS skip missing songs and wrap in both directions
+PASS custom subfolder playlist
+PASS saved shuffle permutation
+PASS automatic crossfade start, midpoint and end
+PASS manual previous and next
+PASS muted music contributes no samples
+PASS corrupt audio skipped
 PASS ten distinct activation sounds at 48 kHz
 PASS nearby opponents use quieter activation sounds
 PASS weapon preview menu
@@ -60,7 +76,7 @@ PASS custom class and items
 PASS scenery base clearance
 PASS barrier rebound
 PASS off-track reset
-16 craft / 7962 ticks in 707 ms. Player laps 3 finish 76.61796 energy 93
+16 craft / 7962 ticks in 202 ms. Player laps 3 finish 76.61796 energy 93
 PASS full grid three-lap finish
 PASS stereo synthesis
 PASS master mute
@@ -95,5 +111,5 @@ PASS brake yaw 1
 PASS landing
 PASS silent waveOut stream
 AMD Radeon (TM) Graphics
-16 craft / 80 hidden frames: 500 ms, 160.0 fps
+16 craft / 80 hidden frames: 118 ms, 676.3 fps
 OpenGL render check

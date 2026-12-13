@@ -1,5 +1,11 @@
 ﻿# Slip Arc | development handoff
 
+## Soundtrack update
+
+The shared C# mixer streams local music and a procedural fallback through the Windows player and Unity SoundBus. The external manifest contains 20 metadata entries. See SOUNDTRACK.md for import, playback, codec requirements and saves.
+
+Windows tests cover filename matching, copy safety, generated WAV/OGG fixtures, a local MP3 fixture when present, rotation, preferences, menu input, mode continuity, mute, measured crossfade samples and corrupt files. QA/music.png shows the empty-install menu. The Unity runtime reference compile is partial. Unity Editor, Unity audio playback and manual listening checks remain unverified.
+
 ## Current deliverables
 
 The Windows C# player builds and runs using .NET Framework and OpenGL. The Unity 6 project is source plus an editor generator. These are distinct validation targets. No Unity executable is represented as tested.

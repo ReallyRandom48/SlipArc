@@ -67,18 +67,22 @@ namespace Slip
         public static string root;
         public static T Read<T>(string file) where T : class
         {
-            if (root == null)
+            if (root == null && !Path.IsPathRooted(file))
                 return null;
             try
             {
-                string path = Path.Combine(root, file);
+                string path = Path.Combine(root ?? "", file);
                 if (!File.Exists(path) || new FileInfo(path).Length > 16000000)
                     return null;
 #if UNITY_6000_0_OR_NEWER
    return UnityEngine.JsonUtility.FromJson<T>(File.ReadAllText(path));
 #else
                 using (var stream = File.OpenRead(path))
+                {
+                    if (stream.ReadByte() != 0xef || stream.ReadByte() != 0xbb || stream.ReadByte() != 0xbf)
+                        stream.Position = 0;
                     return (T)new System.Runtime.Serialization.Json.DataContractJsonSerializer(typeof(T)).ReadObject(stream);
+                }
 #endif
             }
             catch (Exception) { return null; }
@@ -90,7 +94,7 @@ namespace Slip
             try
             {
                 Directory.CreateDirectory(root);
-                string path = Path.Combine(root, file);
+                string path = Path.Combine(root ?? "", file);
 #if UNITY_6000_0_OR_NEWER
    File.WriteAllText(path+".tmp",UnityEngine.JsonUtility.ToJson(data));
 #else
