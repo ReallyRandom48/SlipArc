@@ -24,8 +24,10 @@ Settings provides sensitivity, stick dead zone, scenery detail, five volume leve
 ## Track signals
 
 - Mint chevrons add a short burst of thrust. Violet chevrons fill an empty item slot. Grey chevrons are recharging.
-- Amber chevrons along the right edge near the finish restore energy and slow the craft. Blue lifts the ship into a jump. Red drains energy.
+- Move right at the PIT ENTRY prompt before the finish. Follow the gold PIT + signs onto the separate deck. Amber chevrons restore energy and slow the craft. The timing line counts on both routes. Merge left after the canopy. Blue lifts the ship into a jump. Red drains energy.
 - The viaduct divides before the first third of the lap. Choose a side early. Both paths use the same progress gates.
 - The lower timeline shows relative positions along one lap. Race rank includes completed laps. Each lap needs twelve gates in sequence.
 - Hold both airbrakes for a stable slowdown. Use the inside brake while steering into a corner. Gentle steering inputs help at high speed.
+- The top-centre icon shows the held item. Damage triggers sparks, an edge flash and a temporary orange segment on the energy bar. Smoke signals critical damage.
 - Seeker requires a target ahead. Anchor persists on the road. Aegis protects against incoming items. Signature varies by team. Disruption temporarily reduces control. No item is needed for Zone.
+

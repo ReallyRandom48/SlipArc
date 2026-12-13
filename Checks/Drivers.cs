@@ -32,8 +32,8 @@ public static partial class Checks
             c.finish = 35;
         r.Rank();
         for (int n = 0; n < 16; n++)
-        if (r.field[n].rank != n + 1)
-            throw new System.Exception("Rank tie");
+            if (r.field[n].rank != n + 1)
+                throw new System.Exception("Rank tie");
         Log("PASS deterministic tie ordering");
     }
 }

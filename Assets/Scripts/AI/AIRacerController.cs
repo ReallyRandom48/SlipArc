@@ -30,7 +30,7 @@ namespace Slip
             if (delay > 0)
                 return last;
             delay = .102f - skill * .031f;
-            float lead = 13 + v * .49f;
+            float lead = PitLane.Inside(c.section, c.side) ? 21 : c.section.divider > 0 ? 14 + v * .31f : 13 + v * .49f;
             Pose aim = road.At(c.distance + lead).frame;
             float bend = V.Dot(road.At(c.distance + lead * 1.6f).frame.f, c.section.frame.r);
             float lane = Sin(c.id * 2.6f) * 3 + Sin(c.distance * .023f + c.id) * (.95f - .28f * skill);
@@ -55,6 +55,7 @@ namespace Slip
             }
             lane = TrackBoundary.Guide(road, c, lane);
             lane = Clamp(lane, -aimWidth(road, c.distance + lead), aimWidth(road, c.distance + lead));
+            lane = PitLane.Steer(road, c, lead, lane);
             V goal = Unit(aim.At(lane, 0, 0) - c.pose.p);
             float angle = (float)Math.Atan2(V.Dot(goal, c.pose.r), V.Dot(goal, c.pose.f));
             float turn = angle * 3.35f + bend * .26f - c.yaw * .19f;

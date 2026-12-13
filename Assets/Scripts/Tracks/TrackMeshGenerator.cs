@@ -52,11 +52,14 @@ namespace Slip
                 float x = a.width, y = b.width;
                 if (part != 2)
                     g.Q(p.At(-x, 0, 0), q.At(-y, 0, 0), q.At(y, 0, 0), p.At(x, 0, 0), i % 5 == 0 ? 0x344056 : 0x3b485d);
+                PitLane.Deck(g, a, b, part, i);
                 if (part == 1)
                     continue;
                 TrackBoundary.Draw(g, p, q, a.divider, b.divider, part == 2);
                 for (int s = -1; s <= 1; s += 2)
                 {
+                    if (s == 1 && a.apron + b.apron > 0)
+                        continue;
                     float l = x * s, r = y * s;
                     if (a.wall > 0)
                     {
@@ -72,6 +75,8 @@ namespace Slip
                     if (part == 2)
                         continue;
                     g.Q(p.At(l - s * .7f, .04f, 0), p.At(l - s * 1.15f, .04f, 0), q.At(r - s * 1.15f, .04f, 0), q.At(r - s * .7f, .04f, 0), i % 4 == 0 ? 0xf18a41 : 0xdbe5ef);
+                    if (i % 3 == 0)
+                        g.Box(p, s * (x - 2), .06f, 0, .25f, .04f, 2.8f, 0x92d7e4);
                     if (i % 5 == 0)
                         g.Box(p, s * 4, .035f, 0, .13f, .02f, 2, 0x92a6bd);
                     if (i % 13 == 0)

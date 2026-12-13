@@ -8,7 +8,16 @@ namespace Slip
         {
             var road = c.section.frame;
             float side = V.Dot(c.pose.p - road.p, road.r);
-            float penetration = Math.Abs(side) - c.section.width + 1.15f;
+            var s = c.section;
+            float low = -s.width, high = s.outer;
+            if (s.gap > 0)
+            {
+                if (side > s.width + s.gap * .5f)
+                    low = s.width + s.gap;
+                else
+                    high = s.width;
+            }
+            float penetration = Math.Max(low - side, side - high) + 1.15f;
             if (c.section.divider > 0 && Math.Abs(side) < c.section.divider + 1.25f)
             {
                 int branch = side == 0 ? 1 : Math.Sign(side);
@@ -23,7 +32,7 @@ namespace Slip
             }
             if (penetration <= 0 || c.section.wall <= 0)
                 return;
-            V outward = road.r * Math.Sign(side);
+            V outward = road.r * (side - low < high - side ? -1 : 1);
             float speed = V.Dot(c.velocity, outward);
             c.pose.p -= outward * penetration;
             if (speed > 0)

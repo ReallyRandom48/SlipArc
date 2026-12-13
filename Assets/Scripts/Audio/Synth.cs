@@ -104,7 +104,7 @@ namespace Slip
                     float wave = Sin(6.283f * tones[eventId] * age * (1 + age * (eventId == 1 ? 2 : -.47f)));
                     fx = .15f * env * ((eventId == 4 || eventId == 5) ? noise + wave : wave);
                 }
-                float v = master * (groove * music + engine * sfx + fx * (eventId >= 6 ? voice : sfx) + ambient * filtered * (wind + .32f * speed));
+                float v = master * (groove * music + engine * sfx + fx * (eventId >= 6 ? voice : sfx) + ambient * filtered * (wind + .56f * speed * speed));
                 float near = (Sin(a * 2) * opponent * .075f + Sin(a * 6) * whistle * .13f) * master * sfx;
                 for (int j = 0; j < channels; j++)
                     data[i + j] = Clamp(v + near * (1 + (j == 0 ? -pan : pan)));

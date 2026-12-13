@@ -15,6 +15,8 @@ namespace Slip
             float t = M.Wrap(c.distance, road.length) / road.length;
             if (t < .17f || t > .322f)
                 return lane;
+            if (c.section.divider > 0 && Math.Abs(c.side) > 1)
+                c.branch = Math.Sign(c.side);
             if (c.branch == 0)
                 c.branch = Math.Abs(c.side) > 2 ? Math.Sign(c.side) : c.id % 2 == 0 ? -1 : 1;
             return c.branch * (7.9f + .45f * M.Sin(c.id));

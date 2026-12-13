@@ -20,7 +20,7 @@ namespace Slip
                 Section sec = road.At(c.distance + Vector3.Dot(x - c.section.frame.p, c.section.frame.f));
                 var m = sec.frame;
                 float dot = Vector3.Dot(c.pose.u, m.u);
-                if (dot < .25f || System.Math.Abs(Vector3.Dot(x - m.p, m.r)) > sec.width)
+                if (dot < .25f || !PitLane.Surface(sec, Vector3.Dot(x - m.p, m.r)))
                     continue;
                 float gap = Vector3.Dot(x - m.p, m.u) / dot;
                 if (gap > 3.2f)

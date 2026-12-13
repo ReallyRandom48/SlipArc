@@ -1,4 +1,11 @@
-PASS discrete keyboard lap 00:25.340
+PASS distinct top centre item symbols and labels
+PASS damage feedback
+PASS damage decays
+PASS main road cannot collect repairs
+PASS repair lane detection
+PASS higher cruise speed and wider camera
+PASS pit entry, repair, gate and exit on all 42 routes
+PASS discrete keyboard lap 00:23.690
 PASS deterministic tie ordering
 PASS item hit Dart
 PASS item hit Seeker
@@ -33,7 +40,7 @@ PASS custom class and items
 PASS scenery base clearance
 PASS barrier rebound
 PASS off-track reset
-16 craft / 9163 ticks in 213 ms. Player laps 3 finish 88.63052 energy 59.62
+16 craft / 7994 ticks in 202 ms. Player laps 3 finish 76.93803 energy 82.08274
 PASS full grid three-lap finish
 PASS stereo synthesis
 PASS master mute
@@ -43,7 +50,7 @@ PASS trial finish
 PASS trial recording and playback
 PASS survival auto throttle
 PASS league scoring
-Lowest energy remaining 95.60558
+Lowest energy remaining 92.49813
 PASS all 42 circuits completed by solo AI
 PASS hangar and course
 PASS pause countdown
@@ -53,7 +60,7 @@ PASS item collection
 PASS seeker hit
 PASS service lane
 PASS elimination
-field at finish 2062, 2023, 1919, 1899, 1945, 1973, 1878, 1902
+field at finish 2062, 2024, 1900, 1885, 1946, 1971, 1880, 1919
 PASS AI circuit
 PASS leader
 PASS reverse start rejected
@@ -61,12 +68,12 @@ PASS skip rejected
 PASS validated lap
 PASS surge and cooldown
 PASS hover equilibrium
-PASS thrust 35.08919
+PASS thrust 36.16959
 PASS both brakes
 PASS brake yaw -1
 PASS brake yaw 1
 PASS landing
 PASS silent waveOut stream
 AMD Radeon (TM) Graphics
-16 craft / 80 hidden frames: 92 ms, 861.1 fps
+16 craft / 80 hidden frames: 102 ms, 777.6 fps
 OpenGL render check

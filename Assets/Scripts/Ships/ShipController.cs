@@ -11,6 +11,7 @@ namespace Slip
         public V velocity, normal;
         public float distance, throttle, boost, bank, yaw, limit, energy, shock;
         public bool grounded, resetPending;
+        public float damagePulse, energyBeforeHit;
         public float speed => velocity.Length();
         public ShipController(ShipStats spec, TrackSpline road, float at, float lane = 0)
         {
@@ -33,6 +34,12 @@ namespace Slip
         }
         public void Impact(float amount)
         {
+            if (amount > 0)
+            {
+                if (damagePulse <= 0)
+                    energyBeforeHit = energy;
+                damagePulse = Math.Max(damagePulse, Clamp(.23f + amount * .052f, 0, 1));
+            }
             energy = Math.Max(0, energy - amount);
             shock = Math.Max(shock, Clamp(amount * .1f, 0, 1));
         }

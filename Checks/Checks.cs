@@ -13,6 +13,8 @@ public static partial class Checks
     }
     public static void Run()
     {
+        Signals();
+        PitTests();
         Drivers();
         Inventory();
         Events();

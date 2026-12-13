@@ -99,6 +99,11 @@ class Player : Form
                         p.capture = "race";
                         p.Render();
                         glFinish();
+                        p.game.ship.item = Item.Seeker;
+                        p.game.ship.Impact(15);
+                        p.capture = "impact";
+                        p.Render();
+                        p.game.ship.damagePulse = 0;
                         var timer = Stopwatch.StartNew();
                         for (int i = 0; i < 80; i++)
                         {
@@ -112,6 +117,14 @@ class Player : Form
                         int error = glGetError();
                         if (error != 0)
                             throw new Exception("GL " + error);
+                        p.game.mode = Mode.Practice;
+                        p.game.Setup();
+                        p.game.race.time = 10;
+                        p.game.ship.Reset(p.game.track, -167, 10);
+                        for (int j = 0; j < 60; j++)
+                            p.game.Frame(.016f);
+                        p.capture = "pit";
+                        p.Render();
                         Checks.Log("OpenGL render check");
                         break;
                     }

@@ -12,7 +12,7 @@ test.cmd
 Build\SlipArc.exe
 ```
 
-The test process returns zero on success. It writes checks.txt, preview.png, course.png and race.png next to the executable. Run in a writable folder on a desktop session. It uses a temporary profile, a muted audio probe, and a hidden OpenGL window. It does not touch an existing player profile. A missing audio endpoint is logged separately. The measured render loop excludes window presentation pacing, input, audio playback and scene setup.
+The test process returns zero on success. It writes checks.txt, preview.png, course.png, race.png, impact.png and pit.png next to the executable. Run in a writable folder on a desktop session. It uses a temporary profile, a muted audio probe, and a hidden OpenGL window. It does not touch an existing player profile. A missing audio endpoint is logged separately. The measured render loop excludes window presentation pacing, input, audio playback and scene setup.
 
 ## Unity 6 LTS
 
@@ -38,3 +38,4 @@ Batch entry points from the project root in Command Prompt, with UNITY set to an
 - Layer 8 is the road, 9 is the wall and 10 is the vehicle. Suspension rays only sample the road. Preserve their collision matrix when changing project settings.
 - The shared model uses metres, seconds and a 100 Hz physics step. World axes are X right, Y up and Z forward. The standalone adapter resolves four road probes analytically. Unity applies lift independently at four points on the body.
 - Save and ghost JSON are local. No network service or account is needed to play the Windows build.
+

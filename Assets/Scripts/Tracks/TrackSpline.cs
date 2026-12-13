@@ -14,7 +14,8 @@ namespace Slip
     public struct Section
     {
         public Pose frame;
-        public float width, wall, divider;
+        public float width, wall, divider, apron, gap;
+        public float outer => width + apron + gap;
         public int surface;
     }
     public sealed class TrackSpline
@@ -50,6 +51,7 @@ namespace Slip
                     j++;
                 samples[i] = Blend(raw[j - 1], raw[j], (step * i - arc[j - 1]) / Math.Max(.001f, arc[j] - arc[j - 1]));
                 float u = i / (float)count;
+                PitLane.Shape(ref samples[i], PitLane.Signed(step * i, length));
                 samples[i].divider = TrackBoundary.Divider(u);
                 samples[i].width += Clamp((.091f - Math.Abs(u - .266f)) * 160, 0, 6);
             }
@@ -110,6 +112,8 @@ namespace Slip
             return new Section
             {
                 frame = new Pose(V.Lerp(a.frame.p, b.frame.p, h), V.Lerp(a.frame.f, b.frame.f, h), V.Lerp(a.frame.u, b.frame.u, h)),
+                apron = Mix(a.apron, b.apron, h),
+                gap = Mix(a.gap, b.gap, h),
                 divider = Mix(a.divider, b.divider, h),
                 width = Mix(a.width, b.width, h),
                 wall = Mix(a.wall, b.wall, h),

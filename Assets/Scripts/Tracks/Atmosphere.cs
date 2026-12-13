@@ -13,7 +13,7 @@ namespace Slip
                 if (V.DistanceSquared(eye, p.p) > 350 * 350)
                     continue;
                 float side = i % 2 == 0 ? 1 : -1;
-                p.p = p.At(side * (road.width + 18), 20, 0);
+                p.p = p.At(side * (road.outer + 18), 20, 0);
                 p = new Pose(p.p, Flat(p.f, V.UnitY), V.UnitY);
                 g.Box(p, 0, -36, 0, 2.15f, 72, 2.15f, 0x394054);
                 g.Box(p, 0, 0, 0, 4, 4, 5, 0x84909d);

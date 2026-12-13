@@ -41,7 +41,7 @@ namespace Slip
                 foreach (var sample in t.samples)
                 {
                     V diff = anchor - sample.frame.p;
-                    float radius = sample.width + 10 + w * 1.6f;
+                    float radius = sample.outer + 10 + w * 1.6f;
                     if (diff.X * diff.X + diff.Z * diff.Z < radius * radius)
                     {
                         clear = false;
@@ -87,6 +87,8 @@ namespace Slip
             {
                 var a = t.samples[i];
                 var p = a.frame;
+                if (a.apron > 0)
+                    continue;
                 int s = DotBend(t, i) > 0 ? -1 : 1;
                 g.Box(p, s * (a.width + 1), 4, 0, 1, 8, 1, 0x212638);
                 g.Box(p, s * (a.width + .8f), 7, 0, .8f, 3, 7, 0x131e31);

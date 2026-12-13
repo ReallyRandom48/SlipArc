@@ -15,6 +15,10 @@ The Windows C# player builds and runs using .NET Framework and OpenGL. The Unity
 | 7 | Arcade, League, Time trial, Zone, Challenges, Custom and Flight lab. Credits, upgrades, records, unlocks and JSON backups | Three-round season, survival objective, replay sampling, playback, profile recovery and purchases checked. |
 | 8 | Procedural score, effects, HUD, Windows player and Unity rendering adapters | Windows OpenGL smoke and muted audio probe. Unity build, live profiling and presentation polish pending. |
 
+## Speed and pit update
+
+Revised base thrust, speed, steering, chase height and field of view. The shared HUD adds ten item glyphs, hit feedback and a low-energy smoke effect. The right-hand pit fork uses separate road and wall geometry with a common timing station. Standalone checks cover entry, restoration, lap credit and rejoining on all 42 variants. QA/impact.png shows a scripted hit and QA/pit.png shows the approach. Recheck the new collision mesh and fast corner balance in Unity. Existing Unity team assets preserve inspector overrides, so apply the revised team defaults from Teams.cs when upgrading a generated project.
+
 ## Resume here
 
 1. Follow BUILD.md to generate and verify the Unity assets. Address any console errors before additional features. The project was authored without an installed Unity editor.
@@ -25,3 +29,4 @@ The Windows C# player builds and runs using .NET Framework and OpenGL. The Unity
 ## Verification boundary
 
 The project includes a rerunnable Windows test harness under Checks. The exact run output is in QA/Windows-checks.txt. Unity runtime code was partially type-checked against locally available Unity 6 runtime assemblies with C# 9. The editor, URP and Input System assemblies were unavailable and are excluded from that partial check. The Unity editor test lives under Assets/Tests/Editor. No external binary references are shipped. See KNOWN_ISSUES.md for limitations.
+

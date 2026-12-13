@@ -53,6 +53,7 @@ namespace Slip
                 var s = ship;
                 var l = s.laps;
                 FlightData(h);
+                ItemHud(h);
                 h.Rect(22, 20, 232, 74, Ink);
                 h.Rect(22, 20, 5, 74, Mint);
                 h.Text(39, 27, 13, Dim, mode + "    /    " + Teams.Places[theme]);
@@ -61,8 +62,9 @@ namespace Slip
                 h.Text(737, 31, 19, White, "LAP    " + Stamp(race.time - l.start));
                 h.Text(737, 61, 15, Mint, survival ? "RECORD  " + profile.bestZone + "    " + (int)(race.time * 100) : "BEST   " + Stamp(l.best));
                 h.Rect(22, 444, 260, 74, Ink);
-                h.Text(36, 455, 17, White, "ENERGY   " + (int)s.energy + "    /    " + s.item);
+                h.Text(36, 455, 17, White, "ENERGY   " + (int)s.energy + "    /    " + (int)s.stats.shield);
                 h.Rect(36, 490, 228, 9, 0x324660);
+                Feedback(h);
                 h.Rect(36, 490, (int)(228 * s.energy / s.stats.shield), 9, s.energy < 25 ? Orange : Mint);
                 h.Rect(730, 444, 208, 74, Ink);
                 h.Text(748, 454, 40, s.boost > 0 ? Mint : White, ((int)(s.speed * 3.6)).ToString("000"));
@@ -72,7 +74,10 @@ namespace Slip
                 else if (l.wrong || s.energy < 24 || s.outOfRace)
                     h.Text(381, 110, 24, Orange, s.outOfRace ? "SIGNAL LOST" : l.wrong ? "WRONG WAY" : "LOW ENERGY");
                 if (s.item == Item.Seeker && race.Lock(s) != null)
-                    h.Text(420, 365, 16, Mint, "TARGET LOCK");
+                {
+                    h.Rect(425, 89, 110, 21, Ink);
+                    h.Text(428, 90, 14, Mint, "TARGET LOCK");
+                }
                 h.Rect(300, 501, 360, 3, Dim);
                 foreach (var c in race.field)
                     if (!c.outOfRace)

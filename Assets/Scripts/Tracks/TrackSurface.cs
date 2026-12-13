@@ -23,6 +23,8 @@ namespace Slip
         }
         public bool Contains(ShipController c, float length)
         {
+            if (type == PadType.Service && !PitLane.Inside(c.section, c.side))
+                return false;
             return Math.Abs(M.Wrap(c.distance - at + length * .5f, length) - length * .5f) < size * .5f && Math.Abs(c.side - lane) < width && c.grounded;
         }
         public int Color => type == PadType.Surge ? 0x39ffcf : type == PadType.Item ? 0xba68ff : type == PadType.Service ? 0xffbe45 : type == PadType.Ramp ? 0x40baff : 0xfe4435;
@@ -48,6 +50,7 @@ namespace Slip
         public static Geo Grid(TrackSpline t)
         {
             var g = new Geo();
+            PitLane.Signs(g, t);
             for (int i = 0; i < LapTracker.Gates; i++)
             {
                 var q = t.At(i * t.length / LapTracker.Gates);

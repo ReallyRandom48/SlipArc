@@ -1,6 +1,6 @@
 ﻿# SLIP ARC
 
-An original single-player anti-gravity racing game for Windows. Fly a suspended craft through elevated ribbons, split viaducts and tunnels. Maintain momentum through a bank with one airbrake, or trade speed for stability with both. The optional orange service line repairs the hull just before the timing bridge.
+An original single-player anti-gravity racing game for Windows. Fly a suspended craft through elevated ribbons, split viaducts and tunnels. Maintain momentum through a bank with one airbrake, or trade speed for stability with both. Follow the amber PIT + sign on the right before the timing bridge. A separate covered service deck repairs shields and rejoins after the line.
 
 ## Play now
 
@@ -9,6 +9,8 @@ Extract the Windows archive and run **SlipArc.exe**. In the source tree the exec
 Press **Enter three times** to start the default Arcade event. Hold **W** when the countdown ends. Steer with **A/D** and tap **Q/E** to tighten a turn. Release thrust before a sharp corner. Press **Backspace** to recover or **Esc** to pause. For an easier introduction select **Flight lab**. For all environments and layouts, use **Custom race**.
 
 ![Slip Arc race](QA/race.png)
+
+[Item and damage preview](QA/impact.png) | [Pit approach](QA/pit.png)
 
 - [Controls and track guide](CONTROLS.md)
 - [Build and test instructions](BUILD.md)
@@ -39,4 +41,5 @@ Windows saves JSON under **%LOCALAPPDATA%\SlipArc**. Unity uses **Application.pe
 The Unity 6 source includes an editor generator and a runtime that applies forces to Rigidbody components. The included executable is a separate C# Windows build with an OpenGL renderer and a standalone vehicle integrator. Both use the same circuit, vehicle settings, racing, item, UI, AI, audio synthesis and progression code. Handling and performance may differ between the builds.
 
 All circuit, ship and effect geometry is generated from code. The electronic score is synthesized while playing. The Windows build uses system fonts and optional system speech. No proprietary reference assets, commercial recordings, Unity binaries or third-party game files are bundled.
+
 

@@ -28,8 +28,8 @@ namespace Slip
             }
             for (int j = 0; j < 10; j++)
                 pads.Add(new Pad(t, t.length * (j + .72f) / 10, (j % 2 == 0 ? 5 : -5), PadType.Item));
-            for (int j = 0; j < 8; j++)
-                pads.Add(new Pad(t, t.length - 80 + j * 9, t.At(t.length - 80 + j * 9).width - 3.7f, PadType.Service, 2.7f, 9));
+            for (int j = 0; j < 10; j++)
+                pads.Add(new Pad(t, t.length - 53 + j * 9, PitLane.Center(t.At(-53 + j * 9)), PadType.Service, 5.8f, 9));
             pads.Add(new Pad(t, t.length * .44f, 0, PadType.Ramp));
             pads.Add(new Pad(t, t.length * .68f, -8, PadType.Heat));
             for (int j = 0; j < 12; j++)
@@ -59,6 +59,7 @@ namespace Slip
                     c.death -= dt;
                     continue;
                 }
+                c.damagePulse = Math.Max(0, c.damagePulse - dt * 2.1f);
                 c.command = c.id == 0 && !auto ? d : c.ai.Think(this, c, dt);
                 CombatStep(c, dt);
                 if (c.outOfRace)
