@@ -1,0 +1,5 @@
+﻿*.cs text eol=lf
+*.cmd text eol=crlf
+*.shader text eol=lf
+*.md text eol=lf
+*.png binary

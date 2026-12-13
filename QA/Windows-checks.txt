@@ -1,0 +1,72 @@
+PASS discrete keyboard lap 00:25.340
+PASS deterministic tie ordering
+PASS item hit Dart
+PASS item hit Seeker
+PASS item hit Anchor
+PASS item hit Scatter
+PASS item hit Nova
+PASS item hit Ripple
+PASS item hit Static
+PASS barrier
+PASS turbo
+PASS item hit Signature
+PASS anchor expiry
+PASS three-event season
+PASS survival objective
+PASS elimination results
+PASS team pickup 0
+PASS team pickup 1
+PASS team pickup 2
+PASS team pickup 3
+PASS team pickup 4
+PASS team pickup 5
+PASS team pickup 6
+PASS team pickup 7
+PASS quick launch through three screens
+PASS keyboard acceleration
+PASS keyboard left brake
+PASS swapped trigger
+PASS inverted recovery
+PASS AI stuck recovery
+PASS key rebind
+PASS custom class and items
+PASS scenery base clearance
+PASS barrier rebound
+PASS off-track reset
+16 craft / 9163 ticks in 213 ms. Player laps 3 finish 88.63052 energy 59.62
+PASS full grid three-lap finish
+PASS stereo synthesis
+PASS master mute
+PASS JSON and upgrades
+PASS backup recovery
+PASS trial finish
+PASS trial recording and playback
+PASS survival auto throttle
+PASS league scoring
+Lowest energy remaining 95.60558
+PASS all 42 circuits completed by solo AI
+PASS hangar and course
+PASS pause countdown
+PASS restart
+PASS synthetic gamepad start
+PASS item collection
+PASS seeker hit
+PASS service lane
+PASS elimination
+field at finish 2062, 2023, 1919, 1899, 1945, 1973, 1878, 1902
+PASS AI circuit
+PASS leader
+PASS reverse start rejected
+PASS skip rejected
+PASS validated lap
+PASS surge and cooldown
+PASS hover equilibrium
+PASS thrust 35.08919
+PASS both brakes
+PASS brake yaw -1
+PASS brake yaw 1
+PASS landing
+PASS silent waveOut stream
+AMD Radeon (TM) Graphics
+16 craft / 80 hidden frames: 92 ms, 861.1 fps
+OpenGL render check

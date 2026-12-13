@@ -1,0 +1,31 @@
+﻿# Flight and navigation
+
+| Action | Keyboard | Xbox-style gamepad |
+| --- | --- | --- |
+| Navigate menus | Arrows or WASD | D-pad or left stick |
+| Change a value | Left / Right | Left / Right |
+| Select, confirm, launch | Enter | A |
+| Back | Escape | B |
+| Throttle | W / Up | Right trigger |
+| Brake | S / Down | Left trigger |
+| Turn | A / D or Left / Right | Left stick X |
+| Pitch in flight | Z / X | Left stick Y |
+| Left / right airbrake | Q / E | LB / RB |
+| Use item | Space | A |
+| Look behind | Hold R | Hold B |
+| Change chase / onboard view | C | X |
+| Recover | Backspace | Y |
+| Pause or resume | Escape | Start |
+
+In the hangar change team with Left and Right. Enter on the team advances to the circuit. In Challenge move down once to change the goal, then select Choose circuit. On the course screen use Up and Down to choose a row and Left and Right to edit. Enter launches the event.
+
+Settings provides sensitivity, stick dead zone, scenery detail, five volume levels and bindings. To reassign a keyboard control, select its name and press a key. Escape cancels. Gamepad assignments change with Left and Right. Reusing an assigned input swaps its old and new actions. Menu controls, stick axes, pitch shortcuts and recovery key stay fixed. Use Done or Escape to save.
+
+## Track signals
+
+- Mint chevrons add a short burst of thrust. Violet chevrons fill an empty item slot. Grey chevrons are recharging.
+- Amber chevrons along the right edge near the finish restore energy and slow the craft. Blue lifts the ship into a jump. Red drains energy.
+- The viaduct divides before the first third of the lap. Choose a side early. Both paths use the same progress gates.
+- The lower timeline shows relative positions along one lap. Race rank includes completed laps. Each lap needs twelve gates in sequence.
+- Hold both airbrakes for a stable slowdown. Use the inside brake while steering into a corner. Gentle steering inputs help at high speed.
+- Seeker requires a target ahead. Anchor persists on the road. Aegis protects against incoming items. Signature varies by team. Disruption temporarily reduces control. No item is needed for Zone.

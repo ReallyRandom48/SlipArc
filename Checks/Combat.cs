@@ -1,16 +1,28 @@
 ﻿using Slip;
-public static partial class Checks {
- static void Items(){
-  var r=new RaceManager(new TrackSpline(),2){time=0};
-  var a=r.pilot;var b=r.field[1];
-  a.Reset(r.road,2);b.Reset(r.road,18);
-  var item=r.pads.Find(p=>p.type==PadType.Item);
-  r.Pickup(a,item,.01f);Assert(a.item!=Item.Empty&&item.cool>0,"item collection");
-  a.item=Item.Seeker;r.Fire(a);
-  for(int j=0;j<14;j++)r.Tick(new Drive(),.01f);
-  Assert(b.energy<100,"seeker hit");
-  var pit=r.pads.Find(p=>p.type==PadType.Service);
-  float energy=b.energy;r.Pickup(b,pit,.05f);Assert(b.energy>energy,"service lane");
-  b.barrier=0;b.Damage(500);r.Tick(new Drive(),.01f);Assert(b.outOfRace,"elimination");
- }
+public static partial class Checks
+{
+    static void Items()
+    {
+        var r = new RaceManager(new TrackSpline(), 2) { time = 0 };
+        var a = r.pilot;
+        var b = r.field[1];
+        a.Reset(r.road, 2);
+        b.Reset(r.road, 18);
+        var item = r.pads.Find(p => p.type == PadType.Item);
+        r.Pickup(a, item, .01f);
+        Assert(a.item != Item.Empty && item.cool > 0, "item collection");
+        a.item = Item.Seeker;
+        r.Fire(a);
+        for (int j = 0; j < 14; j++)
+            r.Tick(new Drive(), .01f);
+        Assert(b.energy < 100, "seeker hit");
+        var pit = r.pads.Find(p => p.type == PadType.Service);
+        float energy = b.energy;
+        r.Pickup(b, pit, .05f);
+        Assert(b.energy > energy, "service lane");
+        b.barrier = 0;
+        b.Damage(500);
+        r.Tick(new Drive(), .01f);
+        Assert(b.outOfRace, "elimination");
+    }
 }
