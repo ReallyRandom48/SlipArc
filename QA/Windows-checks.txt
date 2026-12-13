@@ -1,3 +1,9 @@
+PASS no lock preserves pickup
+PASS nearest rival across lap boundary, early fire blocked
+PASS retained lock
+PASS reacquire on elimination
+PASS disruption clears missile lock
+PASS missile assigned to highlighted rival
 PASS cannon pickup starts full
 PASS tap, cooldown and release preserve ammo
 PASS held fire exhausts exactly 30 rounds
@@ -13,7 +19,7 @@ PASS pit entry, repair, gate and exit on all 42 routes
 PASS discrete keyboard lap 00:23.690
 PASS deterministic tie ordering
 PASS item hit Dart
-PASS item hit Seeker
+PASS item hit Missile
 PASS item hit Anchor
 PASS item hit Cannon
 PASS item hit Nova
@@ -45,7 +51,7 @@ PASS custom class and items
 PASS scenery base clearance
 PASS barrier rebound
 PASS off-track reset
-16 craft / 7999 ticks in 198 ms. Player laps 3 finish 76.98804 energy 93
+16 craft / 7962 ticks in 201 ms. Player laps 3 finish 76.61796 energy 93
 PASS full grid three-lap finish
 PASS stereo synthesis
 PASS master mute
@@ -62,7 +68,7 @@ PASS pause countdown
 PASS restart
 PASS synthetic gamepad start
 PASS item collection
-PASS seeker hit
+PASS missile hit
 PASS service lane
 PASS elimination
 field at finish 2062, 2050, 1918, 1925, 1966, 1992, 1905, 1935
@@ -80,5 +86,5 @@ PASS brake yaw 1
 PASS landing
 PASS silent waveOut stream
 AMD Radeon (TM) Graphics
-16 craft / 80 hidden frames: 100 ms, 799.5 fps
+16 craft / 80 hidden frames: 138 ms, 578.0 fps
 OpenGL render check

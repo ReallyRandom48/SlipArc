@@ -7,7 +7,7 @@ namespace Slip
     public sealed class Synth
     {
         static readonly float[] notes = { 55, 55, 82.407f, 55, 65.406f, 55, 98, 82.407f, 49, 49, 73.416f, 49, 65.406f, 73.416f, 82.407f, 98 };
-        static readonly float[] tones = { 700, 380, 920, 152, 110, 58, 1020, 590, 1180 };
+        static readonly float[] tones = { 700, 380, 920, 152, 110, 58, 1020, 590, 1180, 1450 };
         double beat, rotor, bass, lead;
         float filtered, age = 10;
         uint random = 4107;
@@ -112,3 +112,4 @@ namespace Slip
         }
     }
 }
+

@@ -34,3 +34,7 @@ The project includes a rerunnable Windows test harness under Checks. The exact r
 ## Cannon update
 
 The former Scatter pickup now holds 30 rounds. The top-centre display shows the remaining shots. Windows tests cover pickup, single shots, release, sustained fire, depletion and the HUD counter.
+
+## Missile update
+
+Missile replaces Seeker in the same inventory slot. Shared targeting state drives the HUD, lock tone and launch. See QA/missile.png. Unity play testing remains pending.

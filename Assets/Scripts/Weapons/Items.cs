@@ -5,7 +5,7 @@ namespace Slip
 {
     public enum Item
     {
-        Empty, Dart, Seeker, Anchor, Cannon, Nova, Ripple, Static, Aegis, Rush, Signature
+        Empty, Dart, Missile, Anchor, Cannon, Nova, Ripple, Static, Aegis, Rush, Signature
     }
     [Serializable]
     public class ItemSpec
@@ -23,7 +23,7 @@ namespace Slip
         }
         public static ItemSpec[] Defaults() => new[]{
   new ItemSpec(Item.Empty,0,0,0,0),new ItemSpec(Item.Dart,18,16,240,2),
-  new ItemSpec(Item.Seeker,11,19,275,3),new ItemSpec(Item.Anchor,12,18,0,22),
+  new ItemSpec(Item.Missile,11,19,275,3),new ItemSpec(Item.Anchor,12,18,0,22),
   new ItemSpec(Item.Cannon,9,6,160,1),new ItemSpec(Item.Nova,6,30,300,2),
   new ItemSpec(Item.Ripple,6,15,430,4),new ItemSpec(Item.Static,9,7,200,2),
   new ItemSpec(Item.Aegis,12,0,0,4),new ItemSpec(Item.Rush,12,0,0,2.5f),
@@ -40,6 +40,8 @@ namespace Slip
             set
             {
                 held = value;
+                marked = null;
+                acquisition = 0;
                 rounds = value == Item.Cannon ? MagazineSize : 0;
             }
         }
@@ -145,8 +147,8 @@ namespace Slip
                 return;
             Item k = c.item;
             var spec = items[(int)k];
-            var target = Lock(c, spec.range);
-            if (k == Item.Seeker && target == null)
+            var target = k == Item.Missile ? c.marked : Lock(c, spec.range);
+            if (k == Item.Missile && (!c.locked || !Eligible(c, target)))
                 return;
             if (k == Item.Aegis)
                 c.barrier = spec.duration;
@@ -180,7 +182,7 @@ namespace Slip
             }
             if (c.id == 0)
                 sound?.Invoke(3);
-            else if (k == Item.Seeker && target == pilot)
+            else if (k == Item.Missile && target == pilot)
                 sound?.Invoke(6);
             c.ConsumeShot();
         }
@@ -189,6 +191,7 @@ namespace Slip
             c.fireWait -= dt;
             c.jam -= dt;
             c.barrier -= dt;
+            Acquire(c, dt);
             if (c.command.fire)
                 Fire(c);
             if (c.id != 0 || auto)
@@ -225,13 +228,22 @@ namespace Slip
                     b.live = false;
                     continue;
                 }
-                if (b.target != null && (b.kind == Item.Seeker || b.kind == Item.Signature))
-                    b.lane = Mix(b.lane, b.target.side, dt * (b.kind == Item.Signature ? 3 + b.owner.team : 6));
+                if (b.kind == Item.Missile)
+                {
+                    if (b.target.outOfRace || b.target.finish > 0)
+                    {
+                        b.live = false;
+                        continue;
+                    }
+                    b.lane = Mix(b.lane, b.target.side, Clamp(dt * 18, 0, 1));
+                }
+                else if (b.target != null && b.kind == Item.Signature)
+                    b.lane = Mix(b.lane, b.target.side, dt * (3 + b.owner.team));
                 b.pose = road.At(b.at).frame;
                 b.pose.p = b.pose.At(b.lane, 1.38f, 0);
                 foreach (var c in field)
                 {
-                    if (c == b.owner || c.outOfRace || c.finish > 0)
+                    if (c == b.owner || c.outOfRace || c.finish > 0 || (b.kind == Item.Missile && c != b.target))
                         continue;
                     float delta = Wrap(c.distance - b.at + road.length * .5f, road.length) - road.length * .5f;
                     if (Math.Abs(delta) > 2.8f || b.kind != Item.Ripple && Math.Abs(c.side - b.lane) > 2.35f)
@@ -248,4 +260,5 @@ namespace Slip
         }
     }
 }
+
 

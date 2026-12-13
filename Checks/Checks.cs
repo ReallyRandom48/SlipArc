@@ -13,7 +13,8 @@ public static partial class Checks
     }
     public static void Run()
     {
-        Cannon();
+        MissileTests();
+            Cannon();
             Signals();
         PitTests();
         Drivers();
@@ -57,4 +58,5 @@ public static partial class Checks
         Assert(c.grounded && Math.Abs(V.Dot(c.velocity, c.normal)) < 1, "landing");
     }
 }
+
 

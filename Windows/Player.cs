@@ -102,7 +102,10 @@ class Player : Form
                         p.game.ship.item = Item.Cannon;
                         p.capture = "cannon";
                         p.Render();
-                        p.game.ship.item = Item.Seeker;
+                        p.game.ship.item = Item.Missile;
+                        p.game.race.Acquire(p.game.ship, .4f);
+                        p.capture = "missile";
+                        p.Render();
                         p.game.ship.Impact(15);
                         p.capture = "impact";
                         p.Render();
@@ -218,6 +221,7 @@ class Player : Form
         foreach (var c in game.race.field)
             if (c.id != 0 && game.cam.Visible(c, game.ship))
                 Object(150 + c.team, c.Visual);
+        game.projectionX = 480f * ClientSize.Height / ClientSize.Width;
         hud.Paint(game, ClientSize.Width, ClientSize.Height);
         if (capture != null)
         {
@@ -227,4 +231,5 @@ class Player : Form
         SwapBuffers(dc);
     }
 }
+
 

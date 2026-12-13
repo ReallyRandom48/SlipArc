@@ -73,11 +73,7 @@ namespace Slip
                     h.Text(443, 155, 59, White, race.time < 0 ? Math.Ceiling(-race.time).ToString() : "GO");
                 else if (l.wrong || s.energy < 24 || s.outOfRace)
                     h.Text(381, 110, 24, Orange, s.outOfRace ? "SIGNAL LOST" : l.wrong ? "WRONG WAY" : "LOW ENERGY");
-                if (s.item == Item.Seeker && race.Lock(s) != null)
-                {
-                    h.Rect(425, 89, 110, 21, Ink);
-                    h.Text(428, 90, 14, Mint, "TARGET LOCK");
-                }
+                MissileDisplay(h);
                 h.Rect(300, 501, 360, 3, Dim);
                 foreach (var c in race.field)
                     if (!c.outOfRace)
@@ -145,3 +141,4 @@ namespace Slip
         }
     }
 }
+

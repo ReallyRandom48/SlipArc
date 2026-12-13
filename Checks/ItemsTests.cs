@@ -11,6 +11,7 @@ public static partial class Checks
             a.Reset(r.road, 2);
             b.Reset(r.road, i == 3 ? -2 : 15);
             a.item = (Item)i;
+            if(a.item==Item.Missile) r.Acquire(a,.4f);
             r.Fire(a);
             if (i == 8)
             {
@@ -37,3 +38,4 @@ public static partial class Checks
         Assert(!System.Array.Exists(r2.pool, b => b.live), "anchor expiry");
     }
 }
+

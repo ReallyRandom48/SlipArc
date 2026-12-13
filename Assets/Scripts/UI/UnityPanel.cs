@@ -29,6 +29,7 @@ namespace Slip
         public void Paint(Game g)
         {
             index = 0;
+            g.projectionX = g.projectionY = Screen.height * .5f / parent.GetComponentInParent<Canvas>().scaleFactor;
             g.Paint(this);
             for (int i = index; i < used.Count; i++)
             if (used[i].enabled)
@@ -69,3 +70,4 @@ namespace Slip
     }
 }
 #endif
+

@@ -11,11 +11,12 @@ public static partial class Checks
         var item = r.pads.Find(p => p.type == PadType.Item);
         r.Pickup(a, item, .01f);
         Assert(a.item != Item.Empty && item.cool > 0, "item collection");
-        a.item = Item.Seeker;
+        a.item = Item.Missile;
+        r.Acquire(a,.4f);
         r.Fire(a);
         for (int j = 0; j < 14; j++)
             r.Tick(new Drive(), .01f);
-        Assert(b.energy < 100, "seeker hit");
+        Assert(b.energy < 100, "missile hit");
         var pit = r.pads.Find(p => p.type == PadType.Service);
         float energy = b.energy;
         r.Pickup(b, pit, .05f);
@@ -26,3 +27,4 @@ public static partial class Checks
         Assert(b.outOfRace, "elimination");
     }
 }
+
