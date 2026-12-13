@@ -28,6 +28,8 @@ public sealed class Sound : IDisposable
     System.Speech.Synthesis.SpeechSynthesizer speech;
     public void Start(Game g)
     {
+        g.bank = synth.bank;
+        g.bank.Load(System.IO.Path.Combine(Player.folder, "Weapons"));
         var f = new Format { tag = 1, channels = 2, rate = 44100, bytes = 176400, align = 4, bits = 16 };
         error = waveOutOpen(out device, -1, ref f, IntPtr.Zero, IntPtr.Zero, 0);
         if (error != 0)
@@ -103,3 +105,4 @@ public sealed class Sound : IDisposable
         speech?.Dispose();
     }
 }
+

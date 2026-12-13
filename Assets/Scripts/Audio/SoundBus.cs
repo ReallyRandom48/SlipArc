@@ -13,6 +13,8 @@ namespace Slip
         }
         public void StartBus(Game game, RaceRules rules)
         {
+            game.bank = synth.bank;
+            game.bank.Load(System.IO.Path.Combine(Application.streamingAssetsPath,"Weapons"));
             game.audio = synth.Cue;
             var audio = GetComponent<AudioSource>();
             audio.outputAudioMixerGroup = rules.output;
@@ -29,3 +31,4 @@ namespace Slip
     }
 }
 #endif
+

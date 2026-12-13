@@ -25,6 +25,11 @@ class Player : Form
     [STAThread]
     static int Main(string[] args)
     {
+        if (Array.IndexOf(args, "--export-sounds") >= 0)
+        {
+            ExportSounds.Generate(Path.Combine(folder, "Weapons"));
+            return 0;
+        }
         test = Array.IndexOf(args, "--test") >= 0;
         try
         {
@@ -83,6 +88,10 @@ class Player : Form
                     if (test && ++frames == 3)
                     {
                         Checks.Log(System.Runtime.InteropServices.Marshal.PtrToStringAnsi(glGetString(7937)));
+                        p.game.Go(Page.Sounds);
+                        p.capture = "sounds";
+                        p.Render();
+                        p.game.Go(Page.Main);
                         p.capture = "preview";
                         p.Render();
                         p.game.Go(Page.Course);
@@ -231,5 +240,6 @@ class Player : Form
         SwapBuffers(dc);
     }
 }
+
 
 

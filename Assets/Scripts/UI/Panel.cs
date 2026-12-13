@@ -37,7 +37,9 @@ namespace Slip
                 case Page.Results:
                     return i == 0 ? (mode == Mode.League && profile.stage > 0 ? "Next round" : "Race again") : "Return to menu";
                 case Page.Options:
-                    return i == 0 ? "Steering     " + sensitivity.ToString("0.0") : i == 1 ? "Dead zone     " + (int)(dead * 100) + "%" : i == 2 ? "Detail     " + (high ? "Full" : "Low") : i < 8 ? volumes[i - 3] + "     " + (int)(volume[i - 3] * 100) + "%" : i == 8 ? "Key bindings" : i == 9 ? "Gamepad" : "Done";
+                    return i == 0 ? "Steering     " + sensitivity.ToString("0.0") : i == 1 ? "Dead zone     " + (int)(dead * 100) + "%" : i == 2 ? "Detail     " + (high ? "Full" : "Low") : i < 8 ? volumes[i - 3] + "     " + (int)(volume[i - 3] * 100) + "%" : i == 8 ? "Key bindings" : i == 9 ? "Gamepad" : i == 10 ? "Weapon sounds" : "Done";
+                case Page.Sounds:
+                    return SoundRow(i);
                 case Page.Gamepad:
                     return i == 8 ? "Back" : padActions[i] + "    /    " + padLabels[padMap[i]];
                 case Page.Bind:
@@ -86,7 +88,9 @@ namespace Slip
             h.Rect(61, 31, 9, 6, Orange);
             h.Text(81, 25, 14, Mint, "CIRCUIT SERIES     /     " + profile.credits + " CR");
             h.Text(27, 52, 43, White, page == Page.Main ? "SLIP ARC" : page.ToString().ToUpperInvariant());
-            int step = Rows() > 8 ? 31 : 44;
+            if (page == Page.Sounds)
+                SoundInfo(h);
+            int step = Rows() == 12 ? 28 : Rows() > 8 ? 31 : 44;
             for (int i = 0; i < Rows(); i++)
             {
                 int y = 117 + i * step;
@@ -141,4 +145,5 @@ namespace Slip
         }
     }
 }
+
 

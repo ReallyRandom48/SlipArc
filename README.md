@@ -12,6 +12,7 @@ Press **Enter three times** to start the default Arcade event. Hold **W** when t
 
 [Item and damage preview](QA/impact.png) | [Pit approach](QA/pit.png)
 
+- [Weapon effects and Audacity editing](AUDIO.md)
 - [Controls and track guide](CONTROLS.md)
 - [Build and test instructions](BUILD.md)
 - [Development status](DEVELOPMENT_STATUS.md)
@@ -41,5 +42,6 @@ Windows saves JSON under **%LOCALAPPDATA%\SlipArc**. Unity uses **Application.pe
 The Unity 6 source includes an editor generator and a runtime that applies forces to Rigidbody components. The included executable is a separate C# Windows build with an OpenGL renderer and a standalone vehicle integrator. Both use the same circuit, vehicle settings, racing, item, UI, AI, audio synthesis and progression code. Handling and performance may differ between the builds.
 
 All circuit, ship and effect geometry is generated from code. The electronic score is synthesized while playing. The Windows build uses system fonts and optional system speech. No proprietary reference assets, commercial recordings, Unity binaries or third-party game files are bundled.
+
 
 

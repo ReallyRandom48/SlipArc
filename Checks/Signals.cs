@@ -14,9 +14,10 @@ public static partial class Checks
         }
         public void Text(int x, int y, int size, int color, string value)
         {
-            if (x >= 420 && x < 540 && y == 62)
+            if (x >= 389 && x < 571 && y == 62)
                 caption = value;
-            if (y == 86) ammo = value;
+            if (y == 86)
+                ammo = value;
         }
     }
     static void Signals()
@@ -31,7 +32,7 @@ public static partial class Checks
             g.ship.item = item;
             var canvas = new Screen();
             g.Paint(canvas);
-            if (canvas.glyph.Count == 0 || canvas.caption != item.ToString().ToUpperInvariant())
+            if (canvas.glyph.Count == 0 || canvas.caption != ItemNames.Labels[(int)item].ToUpperInvariant())
                 throw new Exception("Missing pickup " + item);
             unique.Add(string.Join(";", canvas.glyph));
         }
@@ -59,4 +60,5 @@ public static partial class Checks
         Assert(c.limit > 105 && g.cam.fov > 88, "higher cruise speed and wider camera");
     }
 }
+
 

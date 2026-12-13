@@ -32,7 +32,10 @@ namespace Slip
     public sealed partial class ShipController
     {
         public const int MagazineSize = 30;
-        public int rounds { get; private set; }
+        public int rounds
+        {
+            get; private set;
+        }
         Item held;
         public Item item
         {
@@ -79,6 +82,7 @@ namespace Slip
         public Bolt[] pool = Array.ConvertAll(new int[96], x => new Bolt());
         readonly Random rng = new Random(845);
         public Action<int> sound;
+        public Action<Item, float> rivalSound;
         public bool combat = true, immortal;
         public ShipController Lock(ShipController c, float range = 220)
         {
@@ -181,9 +185,15 @@ namespace Slip
                 }
             }
             if (c.id == 0)
-                sound?.Invoke(3);
-            else if (k == Item.Missile && target == pilot)
-                sound?.Invoke(6);
+                sound?.Invoke(ItemNames.Cue(k));
+            else
+            {
+                float distance = V.Distance(c.pose.p, pilot.pose.p);
+                if (distance < 65)
+                    rivalSound?.Invoke(k, .34f * (1 - distance / 65));
+                if (k == Item.Missile && target == pilot)
+                    sound?.Invoke(6);
+            }
             c.ConsumeShot();
         }
         void CombatStep(ShipController c, float dt)
@@ -260,5 +270,7 @@ namespace Slip
         }
     }
 }
+
+
 
 

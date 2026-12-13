@@ -38,3 +38,7 @@ The former Scatter pickup now holds 30 rounds. The top-centre display shows the 
 ## Missile update
 
 Missile replaces Seeker in the same inventory slot. Shared targeting state drives the HUD, lock tone and launch. See QA/missile.png. Unity play testing remains pending.
+
+## Audio update
+
+Ten editable WAVs, overlapping playback, quieter opponent cues, a weapon sound browser and explicit pickup names. Audacity 4.0.2 was located. Automated checks exercise the WAV parser, game activation routing, preview, replacement, failure recovery and editor launch configuration. Verify an interactive Audacity export on the desktop and repeat playback in Unity.

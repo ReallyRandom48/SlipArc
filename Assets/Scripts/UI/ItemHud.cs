@@ -24,11 +24,11 @@ namespace Slip
                 return;
             bool empty = held == Item.Empty;
             int color = empty ? Dim : held == Item.Signature ? ship.stats.paint : held == Item.Rush || held == Item.Aegis ? Mint : 0xd194ff;
-            h.Rect(425, 14, 110, 75, Ink);
-            h.Rect(418, 20, 124, 61, Ink);
-            h.Rect(425, 14, 110, 3, color);
-            h.Rect(418, 22, 3, 15, color);
-            h.Rect(539, 22, 3, 15, color);
+            h.Rect(396, 14, 168, 75, Ink);
+            h.Rect(389, 20, 182, 61, Ink);
+            h.Rect(396, 14, 168, 3, color);
+            h.Rect(389, 22, 3, 15, color);
+            h.Rect(568, 22, 3, 15, color);
             if (empty)
             {
                 h.Rect(461, 30, 38, 25, 0x21354b);
@@ -54,8 +54,8 @@ namespace Slip
                     h.Rect(462 + 4 * start, 23 + y * 4, 4 * (x - start), 4, color);
                 }
             }
-            string name = held.ToString().ToUpperInvariant();
-            h.Text(478 - name.Length * 4, 62, 13, White, name);
+            string name = ItemNames.Labels[(int)held].ToUpperInvariant();
+            h.Text(478 - (int)(name.Length * 4.8f), 62, 16, White, name);
             if (held == Item.Cannon)
             {
                 h.Rect(425, 86, 110, 26, Ink);
@@ -98,4 +98,6 @@ namespace Slip
         }
     }
 }
+
+
 

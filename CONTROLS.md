@@ -19,6 +19,8 @@
 
 In the hangar change team with Left and Right. Enter on the team advances to the circuit. In Challenge move down once to change the goal, then select Choose circuit. On the course screen use Up and Down to choose a row and Left and Right to edit. Enter launches the event.
 
+Use Settings > Weapon sounds to preview each pickup, open its WAV in Audacity and reload edits. See [sound editing](AUDIO.md).
+
 Settings provides sensitivity, stick dead zone, scenery detail, five volume levels and bindings. To reassign a keyboard control, select its name and press a key. Escape cancels. Gamepad assignments change with Left and Right. Reusing an assigned input swaps its old and new actions. Menu controls, stick axes, pitch shortcuts and recovery key stay fixed. Use Done or Escape to save.
 
 ## Track signals
@@ -30,7 +32,8 @@ Settings provides sensitivity, stick dead zone, scenery detail, five volume leve
 - Hold both airbrakes for a stable slowdown. Use the inside brake while steering into a corner. Gentle steering inputs help at high speed.
 - Cannon pickups contain 30 rounds. Tap fire for one shot or hold for sustained fire. The counter under the icon tracks remaining rounds. Collect another item after the magazine empties.
 - The top-centre icon shows the held item. Damage triggers sparks, an edge flash and a temporary orange segment on the energy bar. Smoke signals critical damage.
-- Missile automatically selects a rival ahead within 125 metres. Orange brackets turn green after 0.35 seconds and a tone confirms lock. Fire with Space or A, or hold fire to launch as soon as the lock completes. Anchor persists on the road. Aegis protects against incoming items. Signature varies by team. Disruption temporarily reduces control. No item is needed for Zone.
+- Homing Missile automatically selects a rival ahead within 125 metres. Orange brackets turn green after 0.35 seconds and a tone confirms lock. Fire with Space or A, or hold fire to launch as soon as the lock completes. Mine persists on the road. Shield protects against incoming items. Homing Burst varies by team. EMP Disruptor temporarily reduces control. No item is needed for Zone.
+
 
 
 

@@ -4,7 +4,7 @@ namespace Slip
 {
     public enum Page
     {
-        Main, Hangar, Course, Race, Pause, Results, Options, Records, Garage, Bind, Gamepad
+        Main, Hangar, Course, Race, Pause, Results, Options, Records, Garage, Bind, Gamepad, Sounds
     }
     public enum Mode
     {
@@ -56,6 +56,7 @@ namespace Slip
             race.combat = (mode != Mode.Custom || pickups) && !preview && !race.immortal && !survival;
             race.skill = skill;
             race.sound = n => audio?.Invoke(n);
+            race.rivalSound = (kind, gain) => bank?.Play(kind, gain);
             for (int i = 0; i < race.field.Length; i++)
             {
                 var c = race.field[i];
@@ -145,7 +146,9 @@ namespace Slip
                 case Page.Results:
                     return 2;
                 case Page.Options:
-                    return 11;
+                    return 12;
+                case Page.Sounds:
+                    return 5;
                 case Page.Gamepad:
                     return 9;
                 case Page.Bind:
@@ -217,7 +220,7 @@ namespace Slip
                     Go(Page.Race);
                 else if (page == Page.Course)
                     Go(Page.Hangar);
-                else if (page == Page.Bind || page == Page.Gamepad)
+                else if (page == Page.Bind || page == Page.Gamepad || page == Page.Sounds)
                     Go(Page.Options);
                 else if (page != Page.Main)
                 {
@@ -236,7 +239,8 @@ namespace Slip
             }
             if (!hit && dx == 0)
                 return;
-            audio?.Invoke(0);
+            if (page != Page.Sounds)
+                audio?.Invoke(0);
             int d = dx == 0 ? 1 : dx;
             switch (page)
             {
@@ -395,8 +399,11 @@ namespace Slip
                     else if (hit)
                     {
                         Save();
-                        Go(cursor == 8 ? Page.Bind : cursor == 9 ? Page.Gamepad : Page.Main);
+                        Go(cursor == 8 ? Page.Bind : cursor == 9 ? Page.Gamepad : cursor == 10 ? Page.Sounds : Page.Main);
                     }
+                    break;
+                case Page.Sounds:
+                    ChooseSound(hit, d);
                     break;
                 case Page.Gamepad:
                     if (cursor < 8)
@@ -417,3 +424,6 @@ namespace Slip
         }
     }
 }
+
+
+

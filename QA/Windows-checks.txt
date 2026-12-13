@@ -1,3 +1,12 @@
+PASS ten distinct activation sounds at 48 kHz
+PASS nearby opponents use quieter activation sounds
+PASS weapon preview menu
+PASS Audacity executable and WAV argument
+PASS read exported PCM
+PASS invalid reload rejected
+PASS last working clip retained
+PASS edited WAV reloaded
+PASS replacement clip plays past previous clip duration
 PASS no lock preserves pickup
 PASS nearest rival across lap boundary, early fire blocked
 PASS retained lock
@@ -51,7 +60,7 @@ PASS custom class and items
 PASS scenery base clearance
 PASS barrier rebound
 PASS off-track reset
-16 craft / 7962 ticks in 201 ms. Player laps 3 finish 76.61796 energy 93
+16 craft / 7962 ticks in 707 ms. Player laps 3 finish 76.61796 energy 93
 PASS full grid three-lap finish
 PASS stereo synthesis
 PASS master mute
@@ -86,5 +95,5 @@ PASS brake yaw 1
 PASS landing
 PASS silent waveOut stream
 AMD Radeon (TM) Graphics
-16 craft / 80 hidden frames: 138 ms, 578.0 fps
+16 craft / 80 hidden frames: 500 ms, 160.0 fps
 OpenGL render check
