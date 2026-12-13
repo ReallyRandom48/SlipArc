@@ -1,0 +1,12 @@
+﻿[Ll]ibrary/
+Temp/
+Logs/
+Obj/
+UserSettings/
+Build/
+*.sln
+*.csproj
+*.user
+*.pdb
+.vs/
+
