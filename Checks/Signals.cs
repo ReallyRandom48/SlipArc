@@ -6,7 +6,7 @@ public static partial class Checks
     sealed class Screen : ICanvas
     {
         public List<string> glyph = new List<string>();
-        public string caption = "";
+        public string caption = "", ammo = "";
         public void Rect(int x, int y, int w, int h, int color)
         {
             if (x >= 462 && x < 498 && y >= 23 && y < 60)
@@ -16,6 +16,7 @@ public static partial class Checks
         {
             if (x >= 420 && x < 540 && y == 62)
                 caption = value;
+            if (y == 86) ammo = value;
         }
     }
     static void Signals()
@@ -58,3 +59,4 @@ public static partial class Checks
         Assert(c.limit > 105 && g.cam.fov > 88, "higher cruise speed and wider camera");
     }
 }
+

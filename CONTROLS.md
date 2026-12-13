@@ -28,6 +28,8 @@ Settings provides sensitivity, stick dead zone, scenery detail, five volume leve
 - The viaduct divides before the first third of the lap. Choose a side early. Both paths use the same progress gates.
 - The lower timeline shows relative positions along one lap. Race rank includes completed laps. Each lap needs twelve gates in sequence.
 - Hold both airbrakes for a stable slowdown. Use the inside brake while steering into a corner. Gentle steering inputs help at high speed.
+- Cannon pickups contain 30 rounds. Tap fire for one shot or hold for sustained fire. The counter under the icon tracks remaining rounds. Collect another item after the magazine empties.
 - The top-centre icon shows the held item. Damage triggers sparks, an edge flash and a temporary orange segment on the energy bar. Smoke signals critical damage.
 - Seeker requires a target ahead. Anchor persists on the road. Aegis protects against incoming items. Signature varies by team. Disruption temporarily reduces control. No item is needed for Zone.
+
 

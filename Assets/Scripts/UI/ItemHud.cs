@@ -56,6 +56,12 @@ namespace Slip
             }
             string name = held.ToString().ToUpperInvariant();
             h.Text(478 - name.Length * 4, 62, 13, White, name);
+            if (held == Item.Cannon)
+            {
+                h.Rect(425, 86, 110, 26, Ink);
+                h.Text(450, 86, 15, ship.rounds <= 5 ? Orange : Mint, ship.rounds.ToString("00") + " / " + ShipController.MagazineSize);
+                h.Rect(431, 107, 98 * ship.rounds / ShipController.MagazineSize, 3, color);
+            }
         }
         void Feedback(ICanvas h)
         {
@@ -92,3 +98,4 @@ namespace Slip
         }
     }
 }
+

@@ -1,3 +1,8 @@
+PASS cannon pickup starts full
+PASS tap, cooldown and release preserve ammo
+PASS held fire exhausts exactly 30 rounds
+PASS new pickup replenishes magazine
+PASS live cannon HUD count
 PASS distinct top centre item symbols and labels
 PASS damage feedback
 PASS damage decays
@@ -10,7 +15,7 @@ PASS deterministic tie ordering
 PASS item hit Dart
 PASS item hit Seeker
 PASS item hit Anchor
-PASS item hit Scatter
+PASS item hit Cannon
 PASS item hit Nova
 PASS item hit Ripple
 PASS item hit Static
@@ -40,7 +45,7 @@ PASS custom class and items
 PASS scenery base clearance
 PASS barrier rebound
 PASS off-track reset
-16 craft / 7994 ticks in 202 ms. Player laps 3 finish 76.93803 energy 82.08274
+16 craft / 7999 ticks in 198 ms. Player laps 3 finish 76.98804 energy 93
 PASS full grid three-lap finish
 PASS stereo synthesis
 PASS master mute
@@ -60,7 +65,7 @@ PASS item collection
 PASS seeker hit
 PASS service lane
 PASS elimination
-field at finish 2062, 2024, 1900, 1885, 1946, 1971, 1880, 1919
+field at finish 2062, 2050, 1918, 1925, 1966, 1992, 1905, 1935
 PASS AI circuit
 PASS leader
 PASS reverse start rejected
@@ -75,5 +80,5 @@ PASS brake yaw 1
 PASS landing
 PASS silent waveOut stream
 AMD Radeon (TM) Graphics
-16 craft / 80 hidden frames: 102 ms, 777.6 fps
+16 craft / 80 hidden frames: 100 ms, 799.5 fps
 OpenGL render check

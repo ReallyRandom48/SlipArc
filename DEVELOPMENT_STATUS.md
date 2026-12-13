@@ -30,3 +30,7 @@ Revised base thrust, speed, steering, chase height and field of view. The shared
 
 The project includes a rerunnable Windows test harness under Checks. The exact run output is in QA/Windows-checks.txt. Unity runtime code was partially type-checked against locally available Unity 6 runtime assemblies with C# 9. The editor, URP and Input System assemblies were unavailable and are excluded from that partial check. The Unity editor test lives under Assets/Tests/Editor. No external binary references are shipped. See KNOWN_ISSUES.md for limitations.
 
+
+## Cannon update
+
+The former Scatter pickup now holds 30 rounds. The top-centre display shows the remaining shots. Windows tests cover pickup, single shots, release, sustained fire, depletion and the HUD counter.

@@ -99,6 +99,9 @@ class Player : Form
                         p.capture = "race";
                         p.Render();
                         glFinish();
+                        p.game.ship.item = Item.Cannon;
+                        p.capture = "cannon";
+                        p.Render();
                         p.game.ship.item = Item.Seeker;
                         p.game.ship.Impact(15);
                         p.capture = "impact";
@@ -224,3 +227,4 @@ class Player : Form
         SwapBuffers(dc);
     }
 }
+

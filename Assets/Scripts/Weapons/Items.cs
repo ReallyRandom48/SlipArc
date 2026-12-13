@@ -5,7 +5,7 @@ namespace Slip
 {
     public enum Item
     {
-        Empty, Dart, Seeker, Anchor, Scatter, Nova, Ripple, Static, Aegis, Rush, Signature
+        Empty, Dart, Seeker, Anchor, Cannon, Nova, Ripple, Static, Aegis, Rush, Signature
     }
     [Serializable]
     public class ItemSpec
@@ -24,14 +24,35 @@ namespace Slip
         public static ItemSpec[] Defaults() => new[]{
   new ItemSpec(Item.Empty,0,0,0,0),new ItemSpec(Item.Dart,18,16,240,2),
   new ItemSpec(Item.Seeker,11,19,275,3),new ItemSpec(Item.Anchor,12,18,0,22),
-  new ItemSpec(Item.Scatter,9,6,160,1),new ItemSpec(Item.Nova,6,30,300,2),
+  new ItemSpec(Item.Cannon,9,6,160,1),new ItemSpec(Item.Nova,6,30,300,2),
   new ItemSpec(Item.Ripple,6,15,430,4),new ItemSpec(Item.Static,9,7,200,2),
   new ItemSpec(Item.Aegis,12,0,0,4),new ItemSpec(Item.Rush,12,0,0,2.5f),
   new ItemSpec(Item.Signature,5,22,260,3)};
     }
     public sealed partial class ShipController
     {
-        public Item item;
+        public const int MagazineSize = 30;
+        public int rounds { get; private set; }
+        Item held;
+        public Item item
+        {
+            get => held;
+            set
+            {
+                held = value;
+                rounds = value == Item.Cannon ? MagazineSize : 0;
+            }
+        }
+        public void ConsumeShot()
+        {
+            if (item == Item.Cannon && --rounds > 0)
+            {
+                fireWait = .1f;
+                return;
+            }
+            item = Item.Empty;
+            fireWait = 1.7f;
+        }
         public float barrier, jam, fireWait, death;
         public void Damage(float amount)
         {
@@ -133,7 +154,7 @@ namespace Slip
                 c.boost = spec.duration;
             else
             {
-                int shots = k == Item.Scatter ? 5 : k == Item.Signature ? 1 + c.team % 3 : 1;
+                int shots = k == Item.Signature ? 1 + c.team % 3 : 1;
                 for (int j = 0; j < shots; j++)
                 {
                     int idx = 0;
@@ -161,8 +182,7 @@ namespace Slip
                 sound?.Invoke(3);
             else if (k == Item.Seeker && target == pilot)
                 sound?.Invoke(6);
-            c.item = Item.Empty;
-            c.fireWait = 1.7f;
+            c.ConsumeShot();
         }
         void CombatStep(ShipController c, float dt)
         {
@@ -228,3 +248,4 @@ namespace Slip
         }
     }
 }
+
