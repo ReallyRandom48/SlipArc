@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -21,18 +21,52 @@ class Player : Form
     IntPtr dc; Game game; TrackSpline track;
     readonly bool[] keys = new bool[512], press = new bool[512];
     public static string folder = AppDomain.CurrentDomain.BaseDirectory;
-    static bool test; string capture;
+    static bool test;
+#if !SHIPPING
+    string capture;
+#endif
+    Rectangle windowBounds;
+    FormWindowState windowState;
+    bool fullscreen, switching;
+
+    void ToggleFullscreen()
+    {
+        switching = true;
+        if (!fullscreen)
+        {
+            windowState = WindowState;
+            windowBounds = windowState == FormWindowState.Normal ? Bounds : RestoreBounds;
+            var display = Screen.FromControl(this).Bounds;
+            WindowState = FormWindowState.Normal;
+            FormBorderStyle = FormBorderStyle.None;
+            Bounds = display;
+        }
+        else
+        {
+            FormBorderStyle = FormBorderStyle.Sizable;
+            Bounds = windowBounds;
+            WindowState = windowState;
+        }
+        fullscreen = !fullscreen;
+        switching = false;
+    }
+
     [STAThread]
     static int Main(string[] args)
     {
+#if !SHIPPING
         if (Array.IndexOf(args, "--export-sounds") >= 0)
         {
             ExportSounds.Generate(Path.Combine(folder, "Weapons"));
             return 0;
         }
         test = Array.IndexOf(args, "--test") >= 0;
+#else
+        test = false;
+#endif
         try
         {
+#if !SHIPPING
             if (test)
             {
                 File.WriteAllText(folder + "checks.txt", "");
@@ -48,11 +82,18 @@ class Player : Form
                     Checks.Log(audio.submitted > 4 ? "PASS silent waveOut stream" : "Audio device not verified. WaveOut status " + audio.error + ", submitted " + audio.submitted);
                 }
             }
+#endif
             using (var sound = new Sound())
             using (Player p = new Player())
             {
-                p.Text = "SLIP ARC   /   Circuit Series";
-                p.ClientSize = new Size(1152, 648);
+                p.Text = "Slip Arc";
+#if SHIPPING
+                p.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+#endif
+                var area = Screen.PrimaryScreen.WorkingArea;
+                int unit = Math.Max(32, Math.Min(72, Math.Min((area.Width - 40) / 16, (area.Height - 70) / 9)));
+                p.ClientSize = new Size(16 * unit, 9 * unit);
+                p.MinimumSize = new Size(640, 360);
                 p.StartPosition = FormStartPosition.CenterScreen;
                 p.SetStyle(ControlStyles.Opaque | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint, true);
                 if (!test)
@@ -60,6 +101,10 @@ class Player : Form
                 p.dc = Init(p.Handle);
                 if (!test)
                     Disk.root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SlipArc");
+#if SHIPPING
+                folder = Disk.root;
+                ReleaseFiles.Install(folder);
+#endif
                 p.game = new Game();
                 p.game.Restore();
                 p.game.soundtrack = sound.synth.musicPlayer = new MusicManager(Path.Combine(folder, "StreamingAssets", "Music"));
@@ -71,7 +116,9 @@ class Player : Form
                     sound.Start(p.game);
                 Stopwatch sw = Stopwatch.StartNew();
                 double last = 0, acc = 0;
+#if !SHIPPING
                 int frames = 0;
+#endif
                 while (!p.IsDisposed)
                 {
                     Application.DoEvents();
@@ -90,10 +137,14 @@ class Player : Form
                     sound.synth.Sync(p.game);
                     p.game.Frame(dt);
                     p.Render();
+#if !SHIPPING
                     if (test && ++frames == 3)
                     {
                         Checks.Log(System.Runtime.InteropServices.Marshal.PtrToStringAnsi(glGetString(7937)));
                         sound.synth.Mix(new float[2048], 2, 44100);
+                        p.game.Go(Page.Reset);
+                        p.capture = "reset";
+                        p.Render();
                         p.game.Go(Page.Soundtrack);
                         p.capture = "music";
                         p.Render();
@@ -114,6 +165,12 @@ class Player : Form
                             p.game.Tick(.01f);
                             p.game.Frame(.01f);
                         }
+                        p.game.cam.cockpit = true;
+                        p.game.Frame(.016f);
+                        p.capture = "cockpit";
+                        p.Render();
+                        p.game.cam = new Chase();
+                        p.game.Frame(.016f);
                         p.capture = "race";
                         p.Render();
                         glFinish();
@@ -152,6 +209,7 @@ class Player : Form
                         Checks.Log("OpenGL render check");
                         break;
                     }
+#endif
                     if (p.game.exit)
                         break;
                     if (!test)
@@ -166,10 +224,22 @@ class Player : Form
         }
         catch (Exception ex)
         {
+#if !SHIPPING
             if (test)
                 Checks.Log(ex.ToString());
             else
                 MessageBox.Show(ex.ToString());
+#else
+            string details = ex.Message;
+            try
+            {
+                Directory.CreateDirectory(Disk.root);
+                File.WriteAllText(Path.Combine(Disk.root, "last-error.txt"), ex.ToString());
+                details += "\n\nDetails saved in %LOCALAPPDATA%\\SlipArc\\last-error.txt";
+            }
+            catch (Exception) { }
+            MessageBox.Show(details, "Slip Arc", MessageBoxButtons.OK, MessageBoxIcon.Error);
+#endif
             return 1;
         }
     }
@@ -182,6 +252,13 @@ class Player : Form
     protected override void OnKeyDown(KeyEventArgs e)
     {
         int k = (int)e.KeyCode;
+        if (e.Alt && e.KeyCode == Keys.Enter)
+        {
+            if (!keys[k]) ToggleFullscreen();
+            keys[k] = true;
+            e.SuppressKeyPress = true;
+            return;
+        }
         press[k] |= !keys[k];
         keys[k] = true;
         e.SuppressKeyPress = true;
@@ -192,7 +269,9 @@ class Player : Form
     }
     protected override void OnDeactivate(EventArgs e)
     {
+        if (switching) { base.OnDeactivate(e); return; }
         Array.Clear(keys, 0, keys.Length);
+        Array.Clear(press, 0, press.Length);
         if (game != null && game.page == Page.Race)
             game.Go(Page.Pause);
         base.OnDeactivate(e);
@@ -241,11 +320,13 @@ class Player : Form
                 Object(150 + c.team, c.Visual);
         game.projectionX = 480f * ClientSize.Height / ClientSize.Width;
         hud.Paint(game, ClientSize.Width, ClientSize.Height);
+#if !SHIPPING
         if (capture != null)
         {
             Overlay.Capture(ClientSize.Width, ClientSize.Height, folder + capture + ".png");
             capture = null;
         }
+#endif
         SwapBuffers(dc);
     }
 }

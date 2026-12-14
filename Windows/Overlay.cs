@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
@@ -15,6 +15,15 @@ public sealed class Overlay : ICanvas
     {
         g = Graphics.FromImage(bmp);
         g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+    }
+    readonly Pen stroke = new Pen(System.Drawing.Color.White);
+    public void Line(int x, int y, int endX, int endY, int width, int color)
+    {
+        stroke.Color = System.Drawing.Color.FromArgb(unchecked((int)0xff000000) | color);
+        stroke.Width = width;
+        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        g.DrawLine(stroke, x, y, endX, endY);
+        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
     }
     public void Rect(int x, int y, int w, int h, int c)
     {
@@ -48,6 +57,7 @@ public sealed class Overlay : ICanvas
         glDisable(3042);
         bmp.UnlockBits(data);
     }
+#if !SHIPPING
     [DllImport("opengl32.dll")] static extern void glReadPixels(int x, int y, int w, int h, int format, int type, IntPtr dest);
     public static void Capture(int w, int h, string path)
     {
@@ -60,6 +70,7 @@ public sealed class Overlay : ICanvas
             shot.Save(path, ImageFormat.Png);
         }
     }
+#endif
 }
 public static class Controller
 {

@@ -1,4 +1,4 @@
-﻿# Flight and navigation
+# Flight and navigation
 
 | Action | Keyboard | Xbox-style gamepad |
 | --- | --- | --- |
@@ -13,9 +13,14 @@
 | Left / right airbrake | Q / E | LB / RB |
 | Use item | Space | A |
 | Look behind | Hold R | Hold B |
-| Change chase / onboard view | C | X |
+| Toggle chase / cockpit view | C | X |
 | Recover | Backspace | Y |
+| Toggle fullscreen on Windows | Alt + Enter | — |
 | Pause or resume | Escape | Start |
+
+To start over, open **Settings → Reset all progress** and select **Erase all progress**. Cancel is selected first. Escape or gamepad B also cancels. Reset permanently clears credits, upgrades, unlocks, medals, league progress, records and time trial ghosts. It keeps your settings and music.
+
+In cockpit view, the left dial reads shield percentage and the right dial reads speed in km/h. The center strip follows throttle input. Purple PICKUP and green BOOST pointers show the distance along the track to active pads. Look behind to check traffic without pad markers.
 
 In the hangar change team with Left and Right. Enter on the team advances to the circuit. In Challenge move down once to change the goal, then select Choose circuit. On the course screen use Up and Down to choose a row and Left and Right to edit. Enter launches the event.
 

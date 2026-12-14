@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 namespace Slip
 {
     public interface ICanvas
     {
+        void Line(int x, int y, int endX, int endY, int width, int color);
         void Rect(int x, int y, int w, int h, int color);
         void Text(int x, int y, int size, int color, string value);
     }
@@ -10,6 +11,7 @@ namespace Slip
     {
         const int Ink = 0x081626, White = 0xf3fbff, Mint = 0x4afad3, Dim = 0x99afc4, Orange = 0xff8353;
         public static string Stamp(float t) => t <= 0 ? "--:--.---" : ((int)t / 60).ToString("00") + ":" + (t % 60).ToString("00.000");
+        static readonly string[] layouts = { "01", "02", "03", "04 Switchback", "05 Skybridge", "06 Caldera", "07 Narrows", "08 Highline", "09 Slipstream", "10 Overpass", "11 Ridgeline" };
         static string[] difficulty = { "Rookie", "Pro", "Elite" };
         static string[] volumes = { "Master", "Music", "Effects", "Voice", "Ambient" };
         public string Row(int i)
@@ -26,18 +28,18 @@ namespace Slip
                     return i == 0 ? "<   " + Teams.Places[theme] + " " + (layout + 1) + (reverse ? "R" : "F") + "   >" : "Back";
                 case Page.Course:
                     if (i == 6 && mode == Mode.Custom)
-                        return "Class     /     " + classes[tier];
-                    if (i == 7 && mode == Mode.Custom)
                         return pickups ? "Items     /     Enabled" : "Items     /     Off";
                     if (i == Rows() - 1)
                         return mode == Mode.League ? "Start round " + (profile.stage + 1) + " / 3" : "Launch";
-                    return new[] { "<   " + Teams.Places[theme] + "   >", "Layout     /     0" + (layout + 1), "Direction     /     " + (reverse ? "Reverse" : "Forward"), "AI     /     " + difficulty[skill], "Grid     /     " + count, "Laps     /     " + laps, "Launch" }[i];
+                    return new[] { "<   " + Teams.Places[theme] + "   >", "Layout  /  " + layouts[layout], "Direction     /     " + (reverse ? "Reverse" : "Forward"), "AI     /     " + difficulty[skill], "Grid     /     " + count, "Laps     /     " + laps, "Launch" }[i];
                 case Page.Pause:
                     return new[] { "Resume", "Restart", "Return to menu" }[i];
                 case Page.Results:
                     return i == 0 ? (mode == Mode.League && profile.stage > 0 ? "Next round" : "Race again") : "Return to menu";
                 case Page.Options:
-                    return i == 0 ? "Steering     " + sensitivity.ToString("0.0") : i == 1 ? "Dead zone     " + (int)(dead * 100) + "%" : i == 2 ? "Detail     " + (high ? "Full" : "Low") : i < 8 ? volumes[i - 3] + "     " + (int)(volume[i - 3] * 100) + "%" : i == 8 ? "Key bindings" : i == 9 ? "Gamepad" : i == 10 ? "Weapon sounds" : "Done";
+                    return i == 0 ? "Steering     " + sensitivity.ToString("0.0") : i == 1 ? "Dead zone     " + (int)(dead * 100) + "%" : i == 2 ? "Detail     " + (high ? "Full" : "Low") : i < 8 ? volumes[i - 3] + "     " + (int)(volume[i - 3] * 100) + "%" : i == 8 ? "Key bindings" : i == 9 ? "Gamepad" : i == 10 ? "Weapon sounds" : i == 11 ? "Reset all progress" : "Done";
+                case Page.Reset:
+                    return i == 0 ? "Cancel" : "Erase all progress";
                 case Page.Sounds:
                     return SoundRow(i);
                 case Page.Gamepad:
@@ -51,11 +53,13 @@ namespace Slip
         public void Paint(ICanvas h)
         {
             if (page == Page.Soundtrack) { DrawSoundtrack(h); return; }
-            if (page == Page.Race) toast.Draw(h, soundtrack, true);
+            if (page == Page.Race) toast.Draw(h, soundtrack, true, cam.cockpit);
             if (page == Page.Race)
             {
                 var s = ship;
                 var l = s.laps;
+                if (cam.cockpit)
+                    Cockpit(h);
                 FlightData(h);
                 ItemHud(h);
                 h.Rect(22, 20, 232, 74, Ink);
@@ -65,14 +69,19 @@ namespace Slip
                 h.Rect(721, 20, 217, 74, Ink);
                 h.Text(737, 31, 19, White, "LAP    " + Stamp(race.time - l.start));
                 h.Text(737, 61, 15, Mint, survival ? "RECORD  " + profile.bestZone + "    " + (int)(race.time * 100) : "BEST   " + Stamp(l.best));
-                h.Rect(22, 444, 260, 74, Ink);
-                h.Text(36, 455, 17, White, "ENERGY   " + (int)s.energy + "    /    " + (int)s.stats.shield);
-                h.Rect(36, 490, 228, 9, 0x324660);
-                Feedback(h);
-                h.Rect(36, 490, (int)(228 * s.energy / s.stats.shield), 9, s.energy < 25 ? Orange : Mint);
-                h.Rect(730, 444, 208, 74, Ink);
-                h.Text(748, 454, 40, s.boost > 0 ? Mint : White, ((int)(s.speed * 3.6)).ToString("000"));
-                h.Text(848, 474, 15, Dim, "KM/H");
+                if (cam.cockpit)
+                    Feedback(h);
+                else
+                {
+                    h.Rect(22, 444, 260, 74, Ink);
+                    h.Text(36, 455, 17, White, "ENERGY   " + (int)s.energy + "    /    " + (int)s.stats.shield);
+                    h.Rect(36, 490, 228, 9, 0x324660);
+                    Feedback(h);
+                    h.Rect(36, 490, (int)(228 * s.energy / s.stats.shield), 9, s.energy < 25 ? Orange : Mint);
+                    h.Rect(730, 444, 208, 74, Ink);
+                    h.Text(748, 454, 40, s.boost > 0 ? Mint : White, ((int)(s.speed * 3.6)).ToString("000"));
+                    h.Text(848, 474, 15, Dim, "KM/H");
+                }
                 if (race.time < .65f)
                     h.Text(443, 155, 59, White, race.time < 0 ? Math.Ceiling(-race.time).ToString() : "GO");
                 else if (l.wrong || s.energy < 24 || s.outOfRace)
@@ -92,7 +101,15 @@ namespace Slip
             h.Text(27, 52, 43, White, page == Page.Main ? "SLIP ARC" : page.ToString().ToUpperInvariant());
             if (page == Page.Sounds)
                 SoundInfo(h);
-            int step = Rows() == 12 ? 28 : Rows() > 8 ? 31 : 44;
+            if (page == Page.Reset)
+            {
+                h.Text(32, 229, 19, Orange, "This cannot be undone.");
+                h.Text(32, 269, 16, White, "Erase credits, upgrades, unlocks,");
+                h.Text(32, 294, 16, White, "league progress, medals, records");
+                h.Text(32, 319, 16, White, "and time trial ghosts.");
+                h.Text(32, 365, 15, Mint, "Settings and music will stay.");
+            }
+            int step = page == Page.Options ? 26 : Rows() == 12 ? 28 : Rows() > 8 ? 31 : 44;
             for (int i = 0; i < Rows(); i++)
             {
                 int y = 117 + i * step;

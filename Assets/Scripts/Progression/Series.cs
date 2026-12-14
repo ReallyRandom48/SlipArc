@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.IO;
 namespace Slip
 {
     public sealed partial class Game
     {
         public Profile profile = new Profile();
         public int zone, challenge, reward, standing = 1;
-        public int key => (theme * 3 + layout) * 2 + (reverse ? 1 : 0);
+        public int key => TrackSpline.Circuit(theme, layout) * 2 + (reverse ? 1 : 0);
         public string ghostName => "echo-" + key + "-" + laps + ".json";
         public Ghost echo;
         public List<Trace> tape = new List<Trace>();
@@ -49,6 +50,48 @@ namespace Slip
             if (!Disk.Write("profile.json", profile) && Disk.root != null)
                 status = "Save unavailable";
         }
+        void ReturnToSettings()
+        {
+            Go(Page.Options);
+            cursor = 11;
+        }
+
+        void ResetProgress()
+        {
+            var fresh = new Profile {
+                pad = padMap, keys = bind, high = high, sensitivity = sensitivity,
+                dead = dead, volume = volume
+            };
+            if (!Disk.Write("profile.json", fresh))
+            {
+                cursor = 0;
+                status = "Reset failed. Check save folder access.";
+                return;
+            }
+            profile = fresh;
+            // A second atomic save replaces the pre-reset recovery copy.
+            bool clean = Disk.Write("profile.json", fresh);
+            try
+            {
+                foreach (string file in Directory.GetFiles(Disk.root, "echo-*.json*"))
+                    if (System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(file),
+                        @"^echo-[0-9]+-[0-9]+\.json(\.(bak|tmp))?\z"))
+                        File.Delete(file);
+            }
+            catch (IOException) { clean = false; }
+            catch (UnauthorizedAccessException) { clean = false; }
+
+            echo = null;
+            tape.Clear();
+            team = theme = layout = challenge = zone = reward = 0;
+            standing = 1;
+            reverse = false;
+            mode = Mode.Arcade;
+            Go(Page.Main);
+            Setup(true);
+            status = clean ? "All progress reset" : "Reset saved. Backup or ghost cleanup failed.";
+        }
+
         public void Tune(ShipStats s, int id)
         {
             int i = id * 6;
@@ -96,7 +139,7 @@ namespace Slip
                 count = profile.leagueCount = 8;
                 Array.Clear(profile.points, 0, 16);
             }
-            layout = profile.cups % 3;
+            layout = profile.cups % TrackSpline.LayoutCount;
             theme = (profile.stage * 2 + profile.cups) % 7;
             reverse = profile.cups % 2 == 1;
             skill = profile.stage;
@@ -108,7 +151,7 @@ namespace Slip
             reward = 0;
             status = "";
             tape.Clear();
-            echo = mode == Mode.Trial ? Disk.Read<Ghost>(ghostName) : null;
+            echo = mode == Mode.Trial && profile.bestRun[key] > 0 ? Disk.Read<Ghost>(ghostName) : null;
         }
         void SeriesTick()
         {

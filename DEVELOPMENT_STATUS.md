@@ -1,4 +1,4 @@
-﻿# Slip Arc | development handoff
+# Slip Arc | development handoff
 
 ## Soundtrack update
 
@@ -30,7 +30,7 @@ Revised base thrust, speed, steering, chase height and field of view. The shared
 1. Follow BUILD.md to generate and verify the Unity assets. Address any console errors before additional features. The project was authored without an installed Unity editor.
 2. Test PhysicsTest with a physical controller, compare equilibrium at 1.45 metres, brake yaw direction, landing and bank transitions. Validate the airborne branch and divider against the generated MeshColliders.
 3. Run a visible 16-pilot race in both builds. Record CPU, GPU, physics, UI allocation and frame-time percentiles. Profile before tuning mesh batching, LOD, UI pooling and AI updates.
-4. Balance three classes and all teams against human lap recordings. Check scoring, unlock pace and every cockpit view. Expand alternate routes, specialised effects, accessibility and audio after the stability pass.
+4. Balance all teams against human lap recordings. Check scoring, unlock pace and every cockpit view. Expand alternate routes, specialised effects, accessibility and audio after the stability pass.
 
 ## Verification boundary
 

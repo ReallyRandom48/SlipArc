@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Threading;
 using System.Runtime.InteropServices;
@@ -43,12 +43,14 @@ public static partial class Checks
         try
         {
             Disk.root = tmp;
-            File.Copy(Path.Combine(Player.folder, "StreamingAssets", "Music", "soundtrack.json"), Path.Combine(tmp, "soundtrack.json"));
+            string catalog = Path.Combine(tmp, "soundtrack.json");
+            File.WriteAllText(catalog, @"{""tracks"":[
+                {""id"":1,""artist"":""Test"",""title"":""Sample A"",""remix"":""""},
+                {""id"":2,""artist"":""Test"",""title"":""Sample B"",""remix"":""Mix B""}]}");
             var db = new SoundtrackDatabase(tmp);
-            Assert(db.tracks.Count == 23 && db.Match("Track 01.mp3").artist == "The Future Sound of London" &&
-                db.Match("15 - Orbital - Funny Break (One Is Enough) (Plump DJs Remix).ogg").id == 15 &&
-                db.Match("BLEU_MY_MIND.wav").Title == "Bleu My Mind (Wipe Mix)" &&
-                db.Match("01 - Other Song.wav") == null, "catalog, remix and filename matching");
+            Assert(db.tracks.Count == 5 && db.Match("Track 01.mp3").id == 1 &&
+                db.Match("02 - Test - Sample B (Mix B).ogg").id == 2 &&
+                db.Match("01 - Other Song.wav") == null, "optional catalog and filename matching");
             var data = new float[WeaponSounds.Rate];
             var block = new float[960];
             using (var m = new MusicManager(tmp))
@@ -61,7 +63,7 @@ public static partial class Checks
                 g.cursor = 10;
                 p[13] = true;
                 g.Input(k, p);
-                Assert(g.page == Page.Soundtrack && g.Rows() == 32, "soundtrack menu opens and lists catalog");
+                Assert(g.page == Page.Soundtrack && g.Rows() == 14, "soundtrack menu opens and lists catalog");
                 g.cursor = 9;
                 p[13] = false;
                 p[32] = true;
@@ -78,7 +80,7 @@ public static partial class Checks
                 }
                 Assert(m.starts == 1, "menu and race modes retain one active stream");
             }
-            string a = Path.Combine(tmp, "01.wav"), b = Path.Combine(tmp, "Neuro.wav"), c = Path.Combine(tmp, "DJ - Spectrum.wav");
+            string a = Path.Combine(tmp, "01.wav"), b = Path.Combine(tmp, "Sample B.wav"), c = Path.Combine(tmp, "DJ - Spectrum.wav");
             for (int i = 0; i < data.Length; i++)
                 data[i] = .5f;
             ExportSounds.Wave(a, data);

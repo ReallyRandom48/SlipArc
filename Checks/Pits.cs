@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using Slip;
 public static partial class Checks
 {
     static void PitTests()
     {
         int repaired = 0;
-        for (int k = 0; k < 42; k++)
+        for (int k = 0; k < TrackSpline.RouteCount; k++)
         {
-            var t = new TrackSpline(k / 6, (k / 2) % 3, k % 2 == 1);
+            var t = new TrackSpline(TrackSpline.Venue(k / 2), TrackSpline.Variant(k / 2), k % 2 == 1);
             var r = new RaceManager(t) { auto = true, time = 0, combat = false };
             var c = r.pilot;
             c.Reset(t, t.length - 330);
@@ -30,6 +30,6 @@ public static partial class Checks
             else
                 Log("pit failure " + k + " entered " + entered + " energy " + c.energy + " d " + (c.distance - t.length));
         }
-        Assert(repaired == 42, "pit entry, repair, gate and exit on all 42 routes");
+        Assert(repaired == TrackSpline.RouteCount, "pit entry, repair, gate and exit on all 154 routes");
     }
 }

@@ -1,6 +1,8 @@
-﻿# Build and verification
+# Build and verification
 
-## Bundled Windows player
+For distribution run **release.cmd** and use **Release/Windows**. See [release checks](RELEASE.md).
+
+## Windows development player
 
 On Windows x64 install the Visual Studio C# build tools, .NET Framework 4.8 and desktop OpenGL drivers. The script uses Roslyn from Visual Studio Build Tools and the desktop framework assemblies. No NuGet download or Unity installation is required for this target.
 
@@ -45,4 +47,4 @@ Batch entry points from the project root in Command Prompt, with UNITY set to an
 
 ## External music
 
-build.cmd seeds the catalog and two readmes under Build/StreamingAssets/Music on first build. Existing files are preserved. Package only those three files from the music tree. Keep personal recordings out of Unity StreamingAssets when distributing a build. See [music setup](SOUNDTRACK.md).
+build.cmd seeds the catalog and two readmes under Build/StreamingAssets/Music on first build. Existing files are preserved. The release script embeds a separate blank catalog and excludes personal audio. Keep personal recordings out of Unity StreamingAssets when distributing a build. See [music setup](SOUNDTRACK.md).

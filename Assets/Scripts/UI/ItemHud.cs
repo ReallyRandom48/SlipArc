@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 namespace Slip
 {
     public sealed partial class Game
@@ -82,7 +82,7 @@ namespace Slip
                         h.Rect(k == 0 ? inset : 960 - inset - w, 540 - inset - length, w, length, color);
                     }
                 }
-                h.Rect(36, 490, (int)(228 * Math.Min(1, s.energyBeforeHit / s.stats.shield)), 9, 0xff613e);
+                if (!cam.cockpit) h.Rect(36, 490, (int)(228 * Math.Min(1, s.energyBeforeHit / s.stats.shield)), 9, 0xff613e);
             }
             float d = PitLane.Signed(s.distance, track.length);
             if (d > -300 && d < -102 && !PitLane.Inside(s.section, s.side))

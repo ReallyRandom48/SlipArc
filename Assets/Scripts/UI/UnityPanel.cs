@@ -1,4 +1,4 @@
-﻿#if UNITY_6000_0_OR_NEWER
+#if UNITY_6000_0_OR_NEWER
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -54,9 +54,17 @@ namespace Slip
             t.color = Geometry.Tint(col);
             RectTransform r = t.rectTransform;
             r.anchorMin = r.anchorMax = r.pivot = new Vector2(0, 1);
+            r.localRotation = Quaternion.identity;
             r.anchoredPosition = new Vector2(x, -y);
             r.sizeDelta = new Vector2(w, h);
             return t;
+        }
+        public void Line(int x, int y, int endX, int endY, int width, int color)
+        {
+            Vector2 d = new Vector2(endX - x, y - endY);
+            var r = Get<Image>(x, y, Mathf.RoundToInt(d.magnitude), width, color).rectTransform;
+            r.pivot = new Vector2(0, .5f);
+            r.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
         }
         public void Rect(int x, int y, int w, int h, int color) => Get<Image>(x, y, w, h, color);
         public void Text(int x, int y, int size, int color, string value)

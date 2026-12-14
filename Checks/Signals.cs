@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Slip;
 public static partial class Checks
@@ -6,7 +6,9 @@ public static partial class Checks
     sealed class Screen : ICanvas
     {
         public List<string> glyph = new List<string>();
+        public int markers, needles;
         public string caption = "", ammo = "";
+        public void Line(int x, int y, int endX, int endY, int width, int color) { if (width == 4 && color == 0xf3fbff) needles++; }
         public void Rect(int x, int y, int w, int h, int color)
         {
             if (x >= 462 && x < 498 && y >= 23 && y < 60)
@@ -16,6 +18,7 @@ public static partial class Checks
         {
             if (x >= 389 && x < 571 && y == 62)
                 caption = value;
+            if (value == "BOOST" || value == "PICKUP") markers++;
             if (y == 86)
                 ammo = value;
         }
@@ -24,6 +27,19 @@ public static partial class Checks
     {
         var g = new Game();
         g.Setup();
+        g.cam.cockpit = true;
+        g.race.time = 1;
+        var boost = g.race.pads.Find(p => p.type == PadType.Surge);
+        g.ship.Reset(g.track, boost.at - 40);
+        g.Frame(.016f);
+        var hud = new Screen();
+        g.Paint(hud);
+        Assert(hud.markers > 0 && hud.needles == 2, "cockpit markers and both analog needles");
+        boost.cool = 1;
+        var cooled = new Screen();
+        g.Paint(cooled);
+        Assert(cooled.markers == hud.markers - 1, "cooldown removes boost pointer");
+        g.cam.cockpit = false;
         var unique = new HashSet<string>();
         foreach (Item item in Enum.GetValues(typeof(Item)))
         {

@@ -1,4 +1,4 @@
-﻿using Slip;
+using Slip;
 using V = System.Numerics.Vector3;
 public static partial class Checks
 {
@@ -45,9 +45,18 @@ public static partial class Checks
         Press(70);
         Assert(g.bind[0] == 70, "key rebind");
         g.mode = Mode.Custom;
-        g.tier = 2;
-        g.pickups = false;
+        g.Go(Page.Course);
+        g.cursor = 5;
+        g.laps = 1;
+        Press(37);
+        Assert(g.laps == 30, "lap selector wraps to 30");
         g.Setup();
-        Assert(!g.race.combat && g.ship.limit > g.teams[0].top, "custom class and items");
+        Assert(g.race.total == 30, "30 lap custom race");
+        g.Go(Page.Course);
+        g.cursor = 6;
+        Assert(g.Rows() == 8 && g.Row(6).StartsWith("Items") && g.Row(7) == "Launch", "custom race menu");
+        Press(39);
+        Press(13);
+        Assert(!g.race.combat && g.ship.limit == g.teams[0].top, "custom items toggle and team speed");
     }
 }

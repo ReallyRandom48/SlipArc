@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Text;
 using V = System.Numerics.Vector3;
@@ -9,7 +9,7 @@ namespace Slip
     {
         public int version = 1, credits, starts, bestZone, medals, cups;
         public int[] levels = new int[48], points = new int[16], runs = new int[8];
-        public float[] bestLap = new float[42], bestRun = new float[42];
+        public float[] bestLap = new float[TrackSpline.RouteCount], bestRun = new float[TrackSpline.RouteCount];
         public int stage, leagueTeam, leagueCount = 8;
         public float sensitivity = 1, dead = .16f;
         public bool high = true;
@@ -18,8 +18,13 @@ namespace Slip
         public float[] volume = { .7f, .45f, .8f, .6f, .4f };
         public bool Valid()
         {
-            if (version != 1 || levels?.Length != 48 || points?.Length != 16 || runs?.Length != 8 || bestLap?.Length != 42 ||
-             bestRun?.Length != 42 || keys?.Length != 10 || volume?.Length != 5 || stage < 0 || stage > 2 ||
+            if ((bestLap?.Length == 42 || bestLap?.Length == 112) && bestRun?.Length == bestLap.Length)
+            {
+                Array.Resize(ref bestLap, TrackSpline.RouteCount);
+                Array.Resize(ref bestRun, TrackSpline.RouteCount);
+            }
+            if (version != 1 || levels?.Length != 48 || points?.Length != 16 || runs?.Length != 8 || bestLap?.Length != TrackSpline.RouteCount ||
+             bestRun?.Length != TrackSpline.RouteCount || keys?.Length != 10 || volume?.Length != 5 || stage < 0 || stage > 2 ||
              leagueTeam < 0 || leagueTeam >= 8 || leagueCount < 2 || leagueCount > 16 || credits < 0 || !(sensitivity >= .5f && sensitivity <= 2) || !(dead >= 0 && dead <= .5f))
                 return false;
             if (pad?.Length != 8)

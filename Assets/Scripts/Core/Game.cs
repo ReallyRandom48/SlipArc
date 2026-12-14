@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using static Slip.M;
 namespace Slip
 {
     public enum Page
     {
-        Main, Hangar, Course, Race, Pause, Results, Options, Records, Garage, Bind, Gamepad, Sounds, Soundtrack
+        Main, Hangar, Course, Race, Pause, Results, Options, Records, Garage, Bind, Gamepad, Sounds, Soundtrack, Reset
     }
     public enum Mode
     {
@@ -24,6 +24,7 @@ namespace Slip
         public ShipStats[] teams = Teams.Create();
         public Page page = Page.Main;
         public Mode mode;
+        public const int MaxLaps = 30;
         public int cursor, team, theme, layout, skill = 1, count = 8, laps = 3;
         public float clock;
         public bool reverse, exit;
@@ -64,13 +65,6 @@ namespace Slip
                 c.stats = teams[c.team].Copy();
                 if (!preview && i == 0 && mode != Mode.Trial && !survival)
                     Tune(c.stats, c.team);
-                if (mode == Mode.Custom && !preview)
-                {
-                    float scale = .81f + tier * .19f;
-                    c.stats.top *= scale;
-                    c.stats.thrust *= scale;
-                    c.stats.turn *= 1 + (tier - 1) * .08f;
-                }
                 c.energy = c.stats.shield;
                 c.limit = c.stats.top;
             }
@@ -118,7 +112,7 @@ namespace Slip
                 clock += dt;
             if (page == Page.Pause)
                 return;
-            if (page == Page.Race && race.time > -.85f)
+            if (page == Page.Race && (cam.cockpit || race.time > -.85f))
                 cam.Follow(ship, drive.rear, dt);
             else
             {
@@ -139,18 +133,19 @@ namespace Slip
                     return 9 + musicRows.Count;
                 case Page.Garage:
                     return 8;
+                case Page.Reset:
                 case Page.Records:
                     return 2;
                 case Page.Hangar:
                     return mode == Mode.Challenge ? 3 : 2;
                 case Page.Course:
-                    return mode == Mode.League ? 1 : solo ? 4 : mode == Mode.Custom ? 9 : 7;
+                    return mode == Mode.League ? 1 : solo ? 4 : mode == Mode.Custom ? 8 : 7;
                 case Page.Pause:
                     return 3;
                 case Page.Results:
                     return 2;
                 case Page.Options:
-                    return 12;
+                    return 13;
                 case Page.Sounds:
                     return 5;
                 case Page.Gamepad:
@@ -226,6 +221,8 @@ namespace Slip
                     Go(Page.Race);
                 else if (page == Page.Course)
                     Go(Page.Hangar);
+                else if (page == Page.Reset)
+                    ReturnToSettings();
                 else if (page == Page.Bind || page == Page.Gamepad || page == Page.Sounds)
                     Go(Page.Options);
                 else if (page != Page.Main)
@@ -331,7 +328,7 @@ namespace Slip
                     }
                     if (cursor == 1)
                     {
-                        layout = (layout + 3 + d) % 3;
+                        layout = (layout + TrackSpline.LayoutCount + d) % TrackSpline.LayoutCount;
                         Setup(true);
                     }
                     if (cursor == 2)
@@ -344,10 +341,8 @@ namespace Slip
                     if (cursor == 4)
                         count = 2 + (count - 2 + 15 + d) % 15;
                     if (cursor == 5)
-                        laps = 1 + (laps - 1 + 9 + d) % 9;
-                    if (cursor == 6)
-                        tier = (tier + 3 + d) % 3;
-                    if (cursor == 7)
+                        laps = 1 + (laps - 1 + MaxLaps + d) % MaxLaps;
+                    if (cursor == 6 && mode == Mode.Custom)
                         pickups = !pickups;
 
                     break;
@@ -391,14 +386,21 @@ namespace Slip
                 case Page.Records:
                     if (cursor == 0)
                     {
-                        int next = (key + 42 + d) % 42;
-                        theme = next / 6;
-                        layout = next / 2 % 3;
+                        int next = ((theme * TrackSpline.LayoutCount + layout) * 2 + (reverse ? 1 : 0) + TrackSpline.RouteCount + d) % TrackSpline.RouteCount;
+                        theme = next / 2 / TrackSpline.LayoutCount;
+                        layout = next / 2 % TrackSpline.LayoutCount;
                         reverse = next % 2 == 1;
                         Setup(true);
                     }
                     else if (hit)
                         Go(Page.Main);
+                    break;
+                case Page.Reset:
+                    if (hit && y == 0)
+                    {
+                        if (cursor == 0) ReturnToSettings();
+                        else ResetProgress();
+                    }
                     break;
                 case Page.Options:
                     if (cursor == 0)
@@ -411,8 +413,8 @@ namespace Slip
                         volume[cursor - 3] = Clamp(volume[cursor - 3] + d * .1f, 0, 1);
                     else if (hit)
                     {
-                        Save();
-                        Go(cursor == 8 ? Page.Bind : cursor == 9 ? Page.Gamepad : cursor == 10 ? Page.Sounds : Page.Main);
+                        if (cursor != 11) Save();
+                        Go(cursor == 8 ? Page.Bind : cursor == 9 ? Page.Gamepad : cursor == 10 ? Page.Sounds : cursor == 11 ? Page.Reset : Page.Main);
                     }
                     break;
                 case Page.Sounds:

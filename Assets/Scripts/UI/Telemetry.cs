@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using V = System.Numerics.Vector3;
 namespace Slip
 {
@@ -55,10 +55,10 @@ namespace Slip
                 h.Text(34, 142, 14, White, "Lift  " + V.Dot(s.pose.p - s.section.frame.p, s.section.frame.u).ToString("0.00") + " m   /   " + (int)(s.yaw / M.Rad) + " deg/s");
             }
             if (s.jam > 0 || s.barrier > 0 || s.boost > 0)
-                h.Text(751, 408, 17, Mint, s.jam > 0 ? "DISRUPTED" : s.barrier > 0 ? "AEGIS" : "SURGE");
+                h.Text(751, cam.cockpit ? 350 : 408, 17, Mint, s.jam > 0 ? "DISRUPTED" : s.barrier > 0 ? "AEGIS" : "SURGE");
             if (mode == Mode.Challenge)
                 h.Text(350, 136, 16, White, goals[challenge]);
-            if (s.energy < 24 && M.Sin(clock * 9) > 0)
+            if (!cam.cockpit && s.energy < 24 && M.Sin(clock * 9) > 0)
                 h.Rect(22, 435, 260, 5, Orange);
         }
     }

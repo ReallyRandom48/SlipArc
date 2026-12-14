@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.IO;
 using System.Collections.Generic;
@@ -170,15 +170,15 @@ namespace Slip.Editor
                 rules.prefabs[i] = Vehicle(i, team, paint);
             }
             rules.items = Asset<ItemDefinition>(Data + "Pickups.asset");
-            rules.circuits = new TrackDefinition[21];
-            for (int i = 0; i < 21; i++)
+            rules.circuits = new TrackDefinition[TrackSpline.RouteCount / 2];
+            for (int i = 0; i < rules.circuits.Length; i++)
             {
                 var t = Asset<TrackDefinition>(Data + "Circuit" + i + ".asset");
                 if (t.points == null || t.points.Length < 4)
                 {
-                    t.environment = i / 3;
-                    t.layout = i % 3;
-                    t.points = new TrackSpline(i / 3, i % 3).nodes;
+                    t.environment = TrackSpline.Venue(i);
+                    t.layout = TrackSpline.Variant(i);
+                    t.points = new TrackSpline(t.environment, t.layout).nodes;
                     EditorUtility.SetDirty(t);
                 }
                 rules.circuits[i] = t;

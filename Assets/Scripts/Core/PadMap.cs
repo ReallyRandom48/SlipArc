@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 namespace Slip
 {
     public sealed partial class Game
@@ -6,9 +6,7 @@ namespace Slip
         public string[] padLabels = { "Right trigger", "Left trigger", "Left bumper", "Right bumper", "A", "B", "X", "Y" };
         public string[] padActions = { "Thrust", "Brake", "Left airbrake", "Right airbrake", "Item", "Rear", "View", "Recover" };
         public int[] padMap = { 0, 1, 2, 3, 4, 5, 6, 7 };
-        public int tier = 1;
         public bool pickups = true;
-        public string[] classes = { "Pulse", "Vector", "Zenith" };
         public void RemapPad(int row, int direction)
         {
             int next = (padMap[row] + direction + 8) % 8;

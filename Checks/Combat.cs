@@ -1,4 +1,4 @@
-﻿using Slip;
+using Slip;
 public static partial class Checks
 {
     static void Items()
@@ -9,6 +9,13 @@ public static partial class Checks
         a.Reset(r.road, 2);
         b.Reset(r.road, 18);
         var item = r.pads.Find(p => p.type == PadType.Item);
+        a.Reset(r.road, item.at - 5.9f, item.lane - 5.4f);
+        Assert(item.Contains(a, r.road.length), "item collects near widened corner");
+        a.Reset(r.road, item.at, item.lane + 5.6f);
+        Assert(!item.Contains(a, r.road.length), "item lateral limit");
+        a.Reset(r.road, item.at + 6.1f, item.lane);
+        Assert(!item.Contains(a, r.road.length), "item longitudinal limit");
+        a.Reset(r.road, 2);
         r.Pickup(a, item, .01f);
         Assert(a.item != Item.Empty && item.cool > 0, "item collection");
         a.item = Item.Missile;

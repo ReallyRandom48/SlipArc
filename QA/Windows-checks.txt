@@ -1,7 +1,7 @@
 PASS decoded .wav non-silent samples
 PASS decoded .mp3 non-silent samples
 PASS decoded .ogg non-silent samples
-PASS catalog, remix and filename matching
+PASS optional catalog and filename matching
 PASS empty library runs procedural soundtrack
 PASS soundtrack menu opens and lists catalog
 PASS track toggle saved from menu
@@ -34,13 +34,15 @@ PASS tap, cooldown and release preserve ammo
 PASS held fire exhausts exactly 30 rounds
 PASS new pickup replenishes magazine
 PASS live cannon HUD count
+PASS cockpit markers and both analog needles
+PASS cooldown removes boost pointer
 PASS distinct top centre item symbols and labels
 PASS damage feedback
 PASS damage decays
 PASS main road cannot collect repairs
 PASS repair lane detection
 PASS higher cruise speed and wider camera
-PASS pit entry, repair, gate and exit on all 42 routes
+PASS pit entry, repair, gate and exit on all 154 routes
 PASS discrete keyboard lap 00:23.690
 PASS deterministic tie ordering
 PASS item hit Dart
@@ -72,11 +74,14 @@ PASS swapped trigger
 PASS inverted recovery
 PASS AI stuck recovery
 PASS key rebind
-PASS custom class and items
+PASS lap selector wraps to 30
+PASS 30 lap custom race
+PASS custom race menu
+PASS custom items toggle and team speed
 PASS scenery base clearance
 PASS barrier rebound
 PASS off-track reset
-16 craft / 7962 ticks in 202 ms. Player laps 3 finish 76.61796 energy 93
+16 craft / 7993 ticks in 183 ms. Player laps 3 finish 76.92802 energy 86.09235
 PASS full grid three-lap finish
 PASS stereo synthesis
 PASS master mute
@@ -86,17 +91,22 @@ PASS trial finish
 PASS trial recording and playback
 PASS survival auto throttle
 PASS league scoring
+PASS legacy records expanded
+PASS eight-layout records preserved
 Lowest energy remaining 92.49813
-PASS all 42 circuits completed by solo AI
+PASS all 154 circuits completed by solo AI
 PASS hangar and course
 PASS pause countdown
 PASS restart
 PASS synthetic gamepad start
+PASS item collects near widened corner
+PASS item lateral limit
+PASS item longitudinal limit
 PASS item collection
 PASS missile hit
 PASS service lane
 PASS elimination
-field at finish 2062, 2050, 1918, 1925, 1966, 1992, 1905, 1935
+field at finish 2062, 2048, 1916, 1886, 1939, 1965, 1862, 1912
 PASS AI circuit
 PASS leader
 PASS reverse start rejected
@@ -111,5 +121,5 @@ PASS brake yaw 1
 PASS landing
 PASS silent waveOut stream
 AMD Radeon (TM) Graphics
-16 craft / 80 hidden frames: 118 ms, 676.3 fps
+16 craft / 80 hidden frames: 94 ms, 849.1 fps
 OpenGL render check

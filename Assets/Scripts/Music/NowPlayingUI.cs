@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 namespace Slip
 {
@@ -7,7 +7,7 @@ namespace Slip
         int last;
         DateTime until;
         public static string Fit(string text, int n) => text.Length <= n ? text : text.Substring(0, n - 3) + "...";
-        public void Draw(ICanvas h, MusicManager player, bool racing)
+        public void Draw(ICanvas h, MusicManager player, bool racing, bool cockpit = false)
         {
             if (player == null)
                 return;
@@ -22,6 +22,13 @@ namespace Slip
             }
             if (DateTime.UtcNow >= until)
                 return;
+            if (cockpit)
+            {
+                h.Rect(22, 184, 200, 28, 0x081626);
+                h.Rect(22, 184, 3, 28, 0x4afad3);
+                h.Text(31, 189, 12, 0x4afad3, Fit(t.Title, 21));
+                return;
+            }
             int x = racing ? 291 : 508, y = racing ? 432 : 335;
             h.Rect(x, y, 425, 57, 0x081626);
             h.Rect(x, y, 4, 57, 0x4afad3);

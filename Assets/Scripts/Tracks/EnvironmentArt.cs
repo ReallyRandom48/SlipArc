@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using V = System.Numerics.Vector3;
 using static Slip.M;
 namespace Slip
@@ -28,7 +28,8 @@ namespace Slip
             int k = t.style;
             int col = rock[k], light = cap[k];
             var world = new Pose(new V(250, -65, 0), V.UnitZ, V.UnitY);
-            g.Box(world, 0, 0, 0, 2100, 1, 2100, water[k]);
+            float span = t.layout >= 8 ? 3400 : 2100;
+            g.Box(world, 0, 0, 0, span, 1, span, water[k]);
             for (int i = 0; i < t.samples.Length; i += full ? 6 : 15)
             {
                 var a = t.samples[i].frame;

@@ -1,4 +1,4 @@
-﻿#if UNITY_6000_0_OR_NEWER
+#if UNITY_6000_0_OR_NEWER
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -47,7 +47,9 @@ namespace Slip
             Application.targetFrameRate = 120;
             game = new Game { laps = rules.laps, count = rules.grid, skill = rules.difficulty };
             game.Restore();
-            game.factory = (k, l, b) => rules.circuits[k * 3 + l].Build(b);
+            game.factory = (k, l, b) => TrackSpline.Circuit(k, l) < rules.circuits.Length
+                ? rules.circuits[TrackSpline.Circuit(k, l)].Build(b)
+                : new TrackSpline(k, l, b);
             for (int i = 0; i < 8; i++)
                 game.teams[i] = rules.teams[i].stats;
             game.changed = Build;

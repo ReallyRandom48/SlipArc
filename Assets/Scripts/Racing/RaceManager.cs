@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using static Slip.M;
 namespace Slip
@@ -27,7 +27,7 @@ namespace Slip
                 };
             }
             for (int j = 0; j < 10; j++)
-                pads.Add(new Pad(t, t.length * (j + .72f) / 10, (j % 2 == 0 ? 5 : -5), PadType.Item));
+                pads.Add(new Pad(t, t.length * (j + .72f) / 10, (j % 2 == 0 ? 5 : -5), PadType.Item, w: 5.5f, len: 12));
             for (int j = 0; j < 10; j++)
                 pads.Add(new Pad(t, t.length - 53 + j * 9, PitLane.Center(t.At(-53 + j * 9)), PadType.Service, 5.8f, 9));
             pads.Add(new Pad(t, t.length * .44f, 0, PadType.Ramp));

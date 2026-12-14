@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using static Slip.M;
 namespace Slip
 {
@@ -23,7 +23,7 @@ namespace Slip
             float ratio = Clamp(ship.speed / ship.stats.top, 0, 1);
             var up = Unit(Vector3.Lerp(Vector3.UnitY, p.u, .72f));
             Vector3 eye = p.p + p.u * (cockpit ? .82f : 3.15f - .82f * ratio) - f * (cockpit ? -.5f : 8.1f - ratio * 1.1f);
-            if (view.f == Vector3.Zero || Vector3.Dot(view.f, f) < 0)
+            if (cockpit || view.f == Vector3.Zero || Vector3.Dot(view.f, f) < 0)
                 view.p = eye;
             var target = p.p + f * 17 + ship.velocity * .065f;
             view = new Pose(Vector3.Lerp(view.p, eye, Clamp(dt * 27, 0, 1)), target - eye, Rotate(up, f, ship.bank * .22f));

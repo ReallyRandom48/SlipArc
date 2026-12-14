@@ -1,4 +1,4 @@
-﻿# Soundtrack
+# Soundtrack
 
 Open **Soundtrack** from the main menu. **All** plays your enabled local songs first. With no usable imports it plays Glass Horizon, Switchyard and Last Transit, three original synthesized Slip Arc tracks. Choose **Slip Arc** to hear them at any time. A deliberately empty selection stays silent.
 
@@ -6,11 +6,11 @@ Open **Soundtrack** from the main menu. **All** plays your enabled local songs f
 
 ## Add local music
 
-Use **Import audio files** in the standalone Windows player. Select one or more MP3, WAV or OGG files. It copies files into the game directory, leaves the source files alone and skips existing filenames. Extract the game to a writable location first.
+Use **Import audio files** in the standalone Windows player. Select one or more MP3, WAV or OGG files. It copies files into the game directory, leaves the source files alone and skips existing filenames. The Windows release keeps imports in your local data folder.
 
-The importer compares filenames with the supplied 20-entry catalog, ignoring case and punctuation. Use a track number alone, a title, or artist and title with optional remix. For example, **01.mp3**, **Neuro.wav** and **BT - Smartbomb (Plump DJs Remix).ogg** match entries 1, 2 and 4. Matching uses filenames, so check the version of a song yourself. Select **Custom** before importing to bypass matching.
+Imports go into **Custom** by default. The supplied catalog is empty. You can add entries to soundtrack.json with a numeric id, artist, title and optional remix. The importer matches filenames by number or title, ignoring case and punctuation. Select **Custom** to bypass matching.
 
-You can also add files by hand. The Windows player reads **StreamingAssets/Music** beside SlipArc.exe. The Unity player reads **StreamingAssets/Music** inside the player data directory. Use **Open music folder** in Unity. Rescan after changing files.
+You can also add files by hand. The Windows release reads **%LOCALAPPDATA%/SlipArc/StreamingAssets/Music**. Development builds read **StreamingAssets/Music** beside SlipArc.exe. The Unity player reads **StreamingAssets/Music** inside the player data directory. Use **Open music folder** in Unity. Rescan after changing files.
 
 - **Original/** holds files matching soundtrack.json. An unmatched name or extra copy appears as a custom entry.
 - **Custom/** accepts any supported filename. Use **Artist - Title** for the display credits. A subfolder such as **Custom/Night Drive/** creates another selectable set.
